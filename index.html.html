@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DPK Studio" />
+  <meta name="theme-color" content="#111318" />
+  <title>DPK BLACKLINE STUDIO — Drive Clean, Drive Premium</title>
+  <style>
+    /* ==================== DESIGN TOKENS (OPTION C DAYLIGHT) ==================== */
+    :root {
+      --bg: #F4F5F8;
+      --surface: #FFFFFF;
+      --jet: #111318;
+      --jet-2: #1C2028;
+      --red: #D9232E;
+      --red-dark: #B51B24;
+      --gold: #C89B3C;
+      --gold-soft: #FDF6E3;
+      --green: #16A34A;
+      --green-dark: #15803D;
+      --text: #111318;
+      --muted: #5B6370;
+      --border: #E2E6EE;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(17, 19, 24, 0.06);
+      --nav-h: 66px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: calc(150px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font-family: inherit; touch-action: manipulation; }
+    button {
+      cursor: pointer; border: none; background: none; min-height: 44px;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+      color: inherit;
+    }
+    a { text-decoration: none; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .hidden { display: none !important; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 14px; }
+
+    /* ==================== STICKY TOP HEADER ==================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--jet); color: #FFFFFF;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-top: env(safe-area-inset-top);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+    }
+    .topbar-inner {
+      max-width: 1040px; margin: 0 auto; padding: 0 12px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+      min-height: 48px; padding: 6px 10px; margin-left: -6px; border-radius: 12px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none; -webkit-user-select: none;
+      -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--red), #9E141C);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(217,35,46,0.45);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 14px; font-weight: 900; letter-spacing: 0.4px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-slogan {
+      font-size: 10.5px; font-weight: 700; color: #E8C56E; letter-spacing: 0.2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .lang-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px; padding: 4px 10px; min-height: 38px;
+      font-size: 12px; font-weight: 800; color: #FFFFFF;
+    }
+    .lang-pill span.active { color: #F5C95D; }
+    .lock-exit-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--red); color: #FFF; border-radius: 999px;
+      padding: 6px 11px; min-height: 38px; font-size: 11.5px; font-weight: 800;
+      box-shadow: 0 3px 10px rgba(217,35,46,0.4);
+    }
+
+    /* ==================== CARBON-FIBER HERO BANNER ==================== */
+    .hero {
+      margin: 14px 0 16px; border-radius: 22px; overflow: hidden; position: relative;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(217,35,46,0.28), transparent 52%),
+        radial-gradient(circle at 15% 85%, rgba(200,155,60,0.20), transparent 50%),
+        repeating-linear-gradient(45deg, #111318 0px, #111318 4px, #171A21 4px, #171A21 8px);
+      color: #FFFFFF; padding: 20px 18px;
+      box-shadow: 0 12px 28px rgba(17,19,24,0.22);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-car-bg {
+      position: absolute; right: -10px; bottom: -6px; width: 220px; opacity: 0.16; pointer-events: none;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .badge-red {
+      background: var(--red); color: #FFF; font-size: 10px; font-weight: 900;
+      letter-spacing: 0.7px; padding: 4px 9px; border-radius: 999px; text-transform: uppercase;
+    }
+    .badge-gold {
+      background: rgba(200,155,60,0.18); border: 1px solid rgba(200,155,60,0.45);
+      color: #F5CE72; font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+    }
+    .hero h1 { font-size: 22px; font-weight: 900; letter-spacing: 0.3px; line-height: 1.15; }
+    .hero-sub { font-size: 13px; font-weight: 700; color: #F0CA6C; margin-top: 3px; }
+    .hero-addr {
+      font-size: 12px; color: #D1D6E0; margin-top: 8px; line-height: 1.45;
+      display: flex; align-items: flex-start; gap: 6px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; position: relative; z-index: 2; }
+    .cta-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; min-height: 44px; border-radius: 12px;
+      font-size: 13px; font-weight: 800; transition: transform 0.1s;
+    }
+    .cta-btn:active { transform: scale(0.97); }
+    .cta-white { background: #FFFFFF; color: var(--jet); }
+    .cta-green { background: var(--green); color: #FFFFFF; }
+    .cta-insta {
+      background: linear-gradient(135deg, #F58529, #DD2A7B 55%, #8134AF);
+      color: #FFFFFF;
+    }
+
+    /* ==================== COMMON CARDS, BUTTONS & FORMS ==================== */
+    .section-block { padding-top: 4px; }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 14px 0 10px;
+    }
+    .section-title { font-size: 13px; font-weight: 900; letter-spacing: 0.6px; text-transform: uppercase; color: var(--muted); }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; min-height: 44px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 800; transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-red { background: var(--red); color: #FFF; }
+    .btn-jet { background: var(--jet); color: #FFF; }
+    .btn-green { background: var(--green); color: #FFF; }
+    .btn-gold { background: var(--gold); color: #FFF; }
+    .btn-outline { background: #FFF; color: var(--jet); border: 1.5px solid #CFD5E0; }
+    .btn-soft { background: var(--bg); color: var(--jet); border: 1px solid var(--border); }
+    .btn-sm { min-height: 38px; padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-size: 12px; font-weight: 800; color: #374151; margin-bottom: 4px; }
+    .input, select.input, textarea.input {
+      width: 100%; padding: 10px 12px; border-radius: 12px; min-height: 46px;
+      background: var(--bg); border: 1.5px solid #D1D6E0;
+      font-size: 16px; font-weight: 600; color: var(--jet);
+      outline: none; transition: border-color 0.15s, background 0.15s;
+    }
+    .input:focus { border-color: var(--red); background: #FFFFFF; }
+    textarea.input { min-height: 82px; resize: vertical; }
+
+    /* ==================== VEHICLE SELECTOR & RATE CARD ==================== */
+    .veh-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .veh-btn {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 14px;
+      padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      transition: 0.15s; text-align: center;
+    }
+    .veh-btn.active {
+      border-color: var(--red); background: #FFF5F5;
+      box-shadow: 0 4px 12px rgba(217,35,46,0.16);
+    }
+    .veh-btn svg { width: 34px; height: 22px; color: var(--jet); }
+    .veh-btn.active svg { color: var(--red); }
+    .veh-btn span { font-size: 11px; font-weight: 800; line-height: 1.15; }
+    .veh-note {
+      margin-top: 10px; padding: 9px 12px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.4;
+    }
+
+    .cat-pills {
+      display: flex; gap: 7px; overflow-x: auto; padding: 10px 2px 6px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .cat-pills::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex-shrink: 0; padding: 7px 13px; min-height: 38px; border-radius: 999px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      font-size: 12px; font-weight: 800; color: var(--muted);
+    }
+    .cat-pill.active { background: var(--jet); color: #FFF; border-color: var(--jet); }
+
+    .svc-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 8px; }
+    @media (min-width: 720px) { .svc-list { grid-template-columns: 1fr 1fr; } }
+    .svc-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: var(--shadow); transition: border-color 0.15s;
+    }
+    .svc-card.in-cart { border-color: var(--red); background: #FFFBFB; }
+    .svc-info { min-width: 0; flex: 1; }
+    .svc-cat-tag {
+      display: inline-block; font-size: 10px; font-weight: 800; color: var(--gold);
+      background: var(--gold-soft); padding: 2px 7px; border-radius: 6px; margin-bottom: 4px;
+    }
+    .svc-name { font-size: 14.5px; font-weight: 800; color: var(--jet); line-height: 1.25; }
+    .svc-desc { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .svc-meta { font-size: 11px; font-weight: 700; color: #6B7280; margin-top: 4px; }
+    .svc-right { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .svc-price { font-size: 17px; font-weight: 900; color: var(--jet); }
+    .add-btn {
+      padding: 6px 13px; min-height: 36px; border-radius: 10px;
+      font-size: 12px; font-weight: 800;
+      background: var(--jet); color: #FFF;
+    }
+    .add-btn.added { background: var(--red); color: #FFF; }
+
+    /* ==================== FLOATING ESTIMATE BAR ==================== */
+    .est-bar {
+      position: fixed; left: 12px; right: 12px;
+      bottom: calc(var(--nav-h) + 10px + env(safe-area-inset-bottom));
+      z-index: 35; max-width: 720px; margin: 0 auto;
+      background: var(--jet); color: #FFF; border-radius: 16px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 10px 26px rgba(17,19,24,0.38);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* ==================== OFFERS ==================== */
+    .offer-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 15px; box-shadow: var(--shadow); margin-bottom: 11px;
+    }
+    .offer-save {
+      display: inline-block; background: #DCFCE7; color: #166534;
+      font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+    }
+    .offer-price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; }
+    .offer-now { font-size: 20px; font-weight: 900; color: var(--red); }
+    .offer-reg { font-size: 13px; font-weight: 700; color: #9CA3AF; text-decoration: line-through; }
+    .bonus-banner {
+      background: linear-gradient(135deg, #111318, #242936); color: #FFF;
+      border: 1.5px solid var(--gold); border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    }
+
+    /* ==================== BEFORE & AFTER SLIDER (NATIVE RANGE) ==================== */
+    .ba-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .ba-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 10;
+      background: #1A1D24; overflow: hidden; user-select: none; -webkit-user-select: none;
+    }
+    .ba-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .ba-after-wrap {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 3px;
+      background: #FFFFFF; transform: translateX(-50%); pointer-events: none;
+      box-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+    .ba-handle {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: #FFF;
+      border: 2.5px solid #FFF; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; pointer-events: none;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.45);
+    }
+    .ba-range {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      margin: 0; opacity: 0; cursor: ew-resize; z-index: 5;
+      touch-action: pan-y;
+    }
+    .ba-tag {
+      position: absolute; top: 10px; z-index: 3; padding: 3px 9px; border-radius: 999px;
+      font-size: 10px; font-weight: 900; letter-spacing: 0.5px; pointer-events: none;
+      background: rgba(17,19,24,0.78); color: #FFF;
+    }
+    .ba-tag.before { left: 10px; }
+    .ba-tag.after { right: 10px; background: rgba(217,35,46,0.9); }
+
+    /* ==================== HSRP IND PLATE BADGE ==================== */
+    .hsrp-plate {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #FFFFFF; border: 2px solid #111318; border-radius: 6px;
+      padding: 2px 8px 2px 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px; font-weight: 900; letter-spacing: 0.8px; color: #111318;
+    }
+    .hsrp-ind {
+      background: #1D4ED8; color: #FFF; font-size: 8px; font-weight: 900;
+      padding: 2px 3px; border-radius: 3px; line-height: 1;
+    }
+
+    /* ==================== OWNER PANEL ==================== */
+    .owner-subnav {
+      display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 10px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .owner-subnav::-webkit-scrollbar { display: none; }
+    .osub-btn {
+      flex-shrink: 0; padding: 8px 12px; min-height: 40px; border-radius: 11px;
+      background: var(--surface); border: 1.5px solid var(--border);
+      font-size: 12px; font-weight: 800; color: var(--muted);
+    }
+    .osub-btn.active { background: var(--red); color: #FFF; border-color: var(--red); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 10px; text-align: center; box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 10.5px; font-weight: 800; color: var(--muted); }
+    .kpi-val { font-size: 17px; font-weight: 900; color: var(--jet); margin-top: 3px; }
+
+    .job-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow);
+    }
+    .status-pill {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 900;
+    }
+    .st-paid { background: #DCFCE7; color: #166534; }
+    .st-pending { background: #FEF3C7; color: #92400E; }
+
+    .wash-dots { display: flex; gap: 8px; margin: 10px 0; }
+    .wash-dot {
+      width: 40px; height: 40px; border-radius: 12px; font-size: 13px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--border); background: var(--bg); color: var(--muted);
+    }
+    .wash-dot.used { background: var(--green); border-color: var(--green); color: #FFF; }
+
+    /* ==================== FIXED BOTTOM NAV ==================== */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 18px rgba(17,19,24,0.08);
+    }
+    .bnav-inner {
+      max-width: 720px; margin: 0 auto; display: flex; justify-content: space-around; gap: 4px;
+    }
+    .bnav-btn {
+      flex: 1; min-height: 50px; border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      font-size: 10.5px; font-weight: 800; color: var(--muted);
+    }
+    .bnav-btn.active { color: var(--red); background: #FFF2F2; }
+    .bnav-ico { font-size: 18px; line-height: 1; }
+
+    /* ==================== MODALS & BUILT-IN PIN KEYPAD ==================== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(17,19,24,0.75);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-card {
+      width: 100%; max-width: 480px; max-height: 88dvh;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
+      background: #FFFFFF; border-radius: 22px; padding: 18px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.42);
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .modal-close {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--bg);
+      font-size: 22px; font-weight: 800; color: var(--jet);
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    /* Unified PIN Modal */
+    #pin-modal {
+      position: fixed; inset: 0; z-index: 99999;
+      background: rgba(17,19,24,0.82);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      touch-action: manipulation;
+    }
+    .pin-card {
+      width: 100%; max-width: 350px; max-height: 88dvh; overflow-y: auto;
+      background: #FFFFFF; border-radius: 22px; padding: 20px; text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.48);
+    }
+    .pin-display-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg); border: 1.5px solid #CFD5E0; border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 8px; min-height: 54px;
+    }
+    .pin-dots {
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex: 1;
+      font-size: 22px; font-weight: 900; letter-spacing: 6px; color: var(--jet); min-height: 28px;
+    }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #94A3B8; transition: 0.12s; }
+    .pin-dot.filled { background: var(--red); border-color: var(--red); transform: scale(1.12); }
+    .pin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .pin-key {
+      min-height: 56px; border-radius: 13px; background: var(--bg); border: 1px solid #E2E6EE;
+      font-size: 22px; font-weight: 800; color: var(--jet);
+      display: flex; align-items: center; justify-content: center;
+      user-select: none; -webkit-user-select: none; touch-action: manipulation;
+      transition: transform 0.08s, background 0.08s;
+    }
+    .pin-key:active { background: #D7DDE8; transform: scale(0.95); }
+    .pin-key.fn-key { font-size: 14px; font-weight: 800; color: var(--muted); background: #EDF0F6; }
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .pin-shake { animation: pinShake 0.32s ease; }
+
+    /* Toast */
+    #toast {
+      position: fixed; left: 50%; bottom: calc(var(--nav-h) + 74px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none;
+      z-index: 100000; background: var(--jet); color: #FFF;
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35); transition: 0.22s ease;
+      max-width: 90vw; text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==================== PRINT STYLESHEET (CASH MEMO ONLY) ==================== */
+    #print-receipt-area { display: none; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-receipt-area, #print-receipt-area * { visibility: visible !important; }
+      #print-receipt-area {
+        display: block !important; position: fixed; left: 0; top: 0; width: 100%;
+        background: #FFF; color: #000; padding: 16px; font-size: 13px; line-height: 1.45;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div id="brandSecretTrigger" class="brand" role="button" aria-label="DPK Blackline Studio">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12m0 0l9-5m-9 5L3 7"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div id="hdr-name" class="brand-title">DPK BLACKLINE STUDIO</div>
+          <div id="hdr-slogan" class="brand-slogan">Drive Clean, Drive Premium</div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" data-action="toggle-lang" class="lang-pill" aria-label="Switch Language">
+          <span id="lang-en" class="active">EN</span> | <span id="lang-hi">हिंदी</span>
+        </button>
+        <button type="button" id="owner-lock-exit-btn" data-action="lock-owner" class="lock-exit-btn hidden">
+          🔒 <span data-i18n="lockExit">Lock & Exit</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: RATE CARD ==================== -->
+    <section id="tab-rates" class="section-block">
+      <!-- Automotive Hero Banner -->
+      <div class="hero">
+        <svg class="hero-car-bg" viewBox="0 0 240 110" fill="none">
+          <path d="M18 76 C24 58 46 44 76 38 L138 34 C166 34 190 46 212 60 L226 68 C230 72 228 82 220 84 L20 84 C14 84 14 80 18 76Z" fill="#FFF"/>
+          <circle cx="64" cy="84" r="15" fill="#111318" stroke="#FFF" stroke-width="4"/>
+          <circle cx="182" cy="84" r="15" fill="#111318" stroke="#FFF" stroke-width="4"/>
+        </svg>
+        <div class="hero-badges">
+          <span class="badge-red" data-i18n="heroBadge">Premium Car & Bike Detailing</span>
+          <span class="badge-gold" data-i18n="heroHours">Open 10 AM – 8 PM</span>
+        </div>
+        <h1 id="hero-name">DPK BLACKLINE STUDIO</h1>
+        <div id="hero-slogan" class="hero-sub">Drive Clean, Drive Premium</div>
+        <div class="hero-addr">
+          <span>📍</span>
+          <span id="hero-addr">Old GT Road, Near Royal Enfield Showroom, Khurja, UP - 203131</span>
+        </div>
+        <div class="hero-ctas">
+          <a id="hero-call" href="tel:+919719424283" class="cta-btn cta-white">📞 <span data-i18n="callNow">Call Now</span></a>
+          <button type="button" data-action="quick-wa" class="cta-btn cta-green">💬 WhatsApp</button>
+          <a id="hero-insta" href="https://instagram.com/dpkblacklinestudio" target="_blank" rel="noopener noreferrer" class="cta-btn cta-insta">📸 @dpkblacklinestudio</a>
+        </div>
+      </div>
+
+      <!-- Vehicle Selector -->
+      <div class="section-head">
+        <span class="section-title" data-i18n="selectVehicle">Select Vehicle Type</span>
+      </div>
+      <div class="veh-grid" id="veh-grid">
+        <button type="button" class="veh-btn" data-action="set-veh" data-veh="bike">
+          <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="17" r="5"/><circle cx="31" cy="17" r="5"/><path d="M9 17l7-9h8l7 9M16 8l-2-4h-3M24 8l2-3h3"/></svg>
+          <span data-i18n="vehBike">Bike / Bullet</span>
+        </button>
+        <button type="button" class="veh-btn active" data-action="set-veh" data-veh="hatch">
+          <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 16l3-6 5-4h12l6 4 4 6H5z"/><circle cx="11" cy="17" r="3.5" fill="#FFF"/><circle cx="29" cy="17" r="3.5" fill="#FFF"/></svg>
+          <span data-i18n="vehHatch">Hatchback</span>
+        </button>
+        <button type="button" class="veh-btn" data-action="set-veh" data-veh="sedan">
+          <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 16l4-5 6-5h11l6 5 7 2v3H3z"/><circle cx="11" cy="17" r="3.5" fill="#FFF"/><circle cx="30" cy="17" r="3.5" fill="#FFF"/></svg>
+          <span data-i18n="vehSedan">Sedan / 5-SUV</span>
+        </button>
+        <button type="button" class="veh-btn" data-action="set-veh" data-veh="suv">
+          <svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 16V9l5-4h20l6 5 3 2v4H3z"/><circle cx="10" cy="17" r="3.5" fill="#FFF"/><circle cx="30" cy="17" r="3.5" fill="#FFF"/></svg>
+          <span data-i18n="vehSuv">SUV / 7-Seater</span>
+        </button>
+      </div>
+      <div class="veh-note" data-i18n="vehNote">
+        💡 Compact 5-Seater SUV (Nexon, Brezza) = Sedan rate | 7-Seater (Scorpio, Fortuner, Innova) = SUV rate
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="cat-pills" class="cat-pills"></div>
+
+      <!-- Services List -->
+      <div id="svc-list" class="svc-list"></div>
+    </section>
+
+    <!-- ==================== TAB 2: OFFERS & COMBOS ==================== -->
+    <section id="tab-offers" class="section-block hidden">
+      <div class="section-head">
+        <span class="section-title" data-i18n="offersTitle">Value Combos & Monthly Passes</span>
+      </div>
+      <div class="bonus-banner">
+        <div class="badge-gold" style="display:inline-block;margin-bottom:6px;" data-i18n="bonusTag">COATING BONUS</div>
+        <div style="font-size:15px;font-weight:900;line-height:1.35;" data-i18n="bonusText">
+          FREE 1st Maintenance Wash + AC Steam Clean with any Ceramic, Graphene, or Borophene Coating!
+        </div>
+      </div>
+      <div id="offers-list"></div>
+    </section>
+
+    <!-- ==================== TAB 3: BEFORE & AFTER GALLERY ==================== -->
+    <section id="tab-gallery" class="section-block hidden">
+      <div class="section-head">
+        <span class="section-title" data-i18n="galleryTitle">Before & After Results</span>
+        <button type="button" id="btn-open-add-ba" data-action="open-modal" data-modal="ba-modal" class="btn btn-red btn-sm hidden">+ Add Photo</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;" data-i18n="galleryHint">
+        Slide left or right on any photo to compare Before & After detailing finish.
+      </p>
+      <div id="gallery-list"></div>
+      <div class="card" style="text-align:center;margin-top:8px;">
+        <div style="font-size:14px;font-weight:900;margin-bottom:6px;" data-i18n="instaCtaTitle">See Daily Detailing Reels on Instagram</div>
+        <a id="gallery-insta-link" href="https://instagram.com/dpkblacklinestudio" target="_blank" rel="noopener noreferrer" class="cta-btn cta-insta" style="width:100%;">
+          📸 Follow @dpkblacklinestudio
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: BOOK SLOT ==================== -->
+    <section id="tab-book" class="section-block hidden">
+      <div class="section-head">
+        <span class="section-title" data-i18n="bookTitle">Book Your Detailing Slot</span>
+      </div>
+      <div class="card">
+        <div id="book-cart-summary" style="margin-bottom:12px;"></div>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label data-i18n="lblName">Customer Name *</label>
+            <input id="bk-name" class="input" type="text" placeholder="e.g. Rahul Sharma" />
+          </div>
+          <div class="field">
+            <label data-i18n="lblPhone">Mobile Number *</label>
+            <input id="bk-phone" class="input" type="tel" inputmode="numeric" placeholder="10-digit WhatsApp number" />
+          </div>
+          <div class="field">
+            <label data-i18n="lblVehNo">Vehicle Number</label>
+            <input id="bk-vehno" class="input" type="text" placeholder="e.g. UP13 AB 1234" style="text-transform:uppercase;" />
+          </div>
+          <div class="field">
+            <label data-i18n="lblVehModel">Car / Bike Model</label>
+            <input id="bk-model" class="input" type="text" placeholder="e.g. Scorpio N / Classic 350" />
+          </div>
+          <div class="field">
+            <label data-i18n="lblDate">Preferred Date</label>
+            <input id="bk-date" class="input" type="date" />
+          </div>
+          <div class="field">
+            <label data-i18n="lblSlot">Time Slot</label>
+            <select id="bk-slot" class="input">
+              <option value="10:00 AM – 12:00 PM">10:00 AM – 12:00 PM</option>
+              <option value="12:00 PM – 02:00 PM">12:00 PM – 02:00 PM</option>
+              <option value="02:00 PM – 04:00 PM">02:00 PM – 04:00 PM</option>
+              <option value="04:00 PM – 06:00 PM">04:00 PM – 06:00 PM</option>
+              <option value="06:00 PM – 08:00 PM">06:00 PM – 08:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label data-i18n="lblNotes">Notes (Optional)</label>
+          <input id="bk-notes" class="input" type="text" placeholder="Any specific scratch, stain or request..." />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px;">
+          <button type="button" data-action="book-wa" class="btn btn-green">💬 <span data-i18n="btnSendWA">Send Booking on WhatsApp</span></button>
+          <button type="button" data-action="book-save" class="btn btn-jet">🧾 <span data-i18n="btnSaveCounter">Save to Studio Counter</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: OWNER PANEL (SECRET UNLOCK ONLY) ==================== -->
+    <section id="tab-owner" class="section-block hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:10px 0 8px;">
+        <div>
+          <span class="badge-red" data-i18n="ownerBadge">Owner Control Center</span>
+          <h2 style="font-size:18px;font-weight:900;margin-top:4px;" data-i18n="ownerTitle">Counter, PhonePe QR, History & Rates</h2>
+        </div>
+      </div>
+
+      <!-- 5 Owner Sub-Tabs -->
+      <div class="owner-subnav">
+        <button type="button" class="osub-btn active" data-action="owner-sub" data-sub="billing" data-i18n="osubBilling">🧾 Counter & Bills</button>
+        <button type="button" class="osub-btn" data-action="owner-sub" data-sub="qrpay" data-i18n="osubQrpay">📱 PhonePe / UPI QR</button>
+        <button type="button" class="osub-btn" data-action="owner-sub" data-sub="history" data-i18n="osubHistory">🚘 Gaadi History</button>
+        <button type="button" class="osub-btn" data-action="owner-sub" data-sub="passes" data-i18n="osubPasses">🛡️ Passes & Warranty</button>
+        <button type="button" class="osub-btn" data-action="owner-sub" data-sub="rates" data-i18n="osubRates">⚙️ Edit Rates & Settings</button>
+      </div>
+
+      <!-- SUB 1: COUNTER & BILLS -->
+      <div id="osub-billing">
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Today's Collection</div><div id="kpi-rev" class="kpi-val" style="color:var(--green);">₹0</div></div>
+          <div class="kpi-card"><div class="kpi-label">Today's Jobs</div><div id="kpi-jobs" class="kpi-val">0</div></div>
+          <div class="kpi-card"><div class="kpi-label">Pending Bills</div><div id="kpi-pend" class="kpi-val" style="color:var(--red);">₹0</div></div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-size:15px;font-weight:900;margin-bottom:10px;">➕ Quick Bill Entry (Without GST)</div>
+          <div class="form-grid form-grid-2">
+            <div class="field"><label>Customer Name *</label><input id="cb-name" class="input" type="text" placeholder="Customer name" /></div>
+            <div class="field"><label>Mobile Number *</label><input id="cb-phone" class="input" type="tel" inputmode="numeric" placeholder="98XXXXXXXX" /></div>
+            <div class="field"><label>Vehicle Number *</label><input id="cb-vehno" class="input" type="text" placeholder="UP13 AB 1234" style="text-transform:uppercase;" /></div>
+            <div class="field"><label>Vehicle Type</label>
+              <select id="cb-vehtype" class="input">
+                <option value="bike">Bike / Bullet</option>
+                <option value="hatch" selected>Hatchback</option>
+                <option value="sedan">Sedan / 5-Seater SUV</option>
+                <option value="suv">SUV / 7-Seater</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:10px;align-items:flex-end;">
+            <div class="field" style="flex:1;"><label>Add Service</label><select id="cb-svc-select" class="input"></select></div>
+            <button type="button" data-action="cb-add-item" class="btn btn-jet" style="flex-shrink:0;">+ Add</button>
+          </div>
+          <div id="cb-items-list" style="margin-top:10px;"></div>
+
+          <div class="form-grid form-grid-2" style="margin-top:10px;">
+            <div class="field"><label>Discount (₹)</label><input id="cb-disc" class="input" type="number" inputmode="numeric" value="0" min="0" /></div>
+            <div class="field"><label>Payment Mode</label>
+              <select id="cb-pay" class="input">
+                <option value="PhonePe / UPI">PhonePe / UPI (Paid)</option>
+                <option value="Cash">Cash (Paid)</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 12px;background:var(--bg);border-radius:12px;">
+            <span style="font-size:13px;font-weight:800;">Grand Total (No GST):</span>
+            <span id="cb-total-disp" style="font-size:20px;font-weight:900;color:var(--red);">₹0</span>
+          </div>
+          <button type="button" data-action="cb-save-bill" class="btn btn-red" style="width:100%;margin-top:10px;">🧾 Generate Cash Memo</button>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <button type="button" class="cat-pill active" data-action="job-filter" data-filter="today">Today</button>
+          <button type="button" class="cat-pill" data-action="job-filter" data-filter="all">All Bills</button>
+          <button type="button" class="cat-pill" data-action="job-filter" data-filter="pending">Pending</button>
+        </div>
+        <div id="jobs-list"></div>
+      </div>
+
+      <!-- SUB 2: PHONEPE / UPI QR -->
+      <div id="osub-qrpay" class="hidden">
+        <div class="card" style="text-align:center;">
+          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;">
+            <button type="button" id="qrmode-dyn" data-action="qr-mode" data-mode="dynamic" class="btn btn-red btn-sm">⚡ Dynamic UPI QR</button>
+            <button type="button" id="qrmode-img" data-action="qr-mode" data-mode="photo" class="btn btn-soft btn-sm">🖼️ My PhonePe QR Photo</button>
+          </div>
+
+          <div id="qr-dyn-wrap">
+            <div style="font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px;">Enter Amount for Instant Scannable QR</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px;">
+              <button type="button" data-action="qr-amt" data-amt="120" class="btn btn-soft btn-sm">₹120</button>
+              <button type="button" data-action="qr-amt" data-amt="250" class="btn btn-soft btn-sm">₹250</button>
+              <button type="button" data-action="qr-amt" data-amt="300" class="btn btn-soft btn-sm">₹300</button>
+              <button type="button" data-action="qr-amt" data-amt="350" class="btn btn-soft btn-sm">₹350</button>
+              <button type="button" data-action="qr-amt" data-amt="600" class="btn btn-soft btn-sm">₹600</button>
+              <button type="button" data-action="qr-amt" data-amt="1200" class="btn btn-soft btn-sm">₹1200</button>
+            </div>
+            <input id="qr-custom-amt" class="input" type="number" inputmode="numeric" placeholder="Custom Amount ₹ (leave blank for open)" style="max-width:260px;margin:0 auto 12px;text-align:center;" />
+            <div style="background:#FFF;display:inline-block;padding:12px;border-radius:16px;border:2px solid var(--jet);">
+              <canvas id="upi-qr-canvas" width="240" height="240" style="display:block;width:220px;height:220px;"></canvas>
+            </div>
+            <div id="qr-upi-label" style="font-size:12.5px;font-weight:800;color:var(--jet);margin-top:8px;"></div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Scan with PhonePe, GPay, Paytm or BHIM</div>
+          </div>
+
+          <div id="qr-photo-wrap" class="hidden">
+            <div id="qr-photo-preview" style="margin-bottom:10px;"></div>
+            <label class="btn btn-jet" style="width:100%;max-width:280px;cursor:pointer;">
+              📤 Upload PhonePe QR Photo
+              <input id="qr-photo-input" type="file" accept="image/*" class="hidden" />
+            </label>
+            <p style="font-size:11px;color:var(--muted);margin-top:6px;">Auto-compressed for safe iPhone storage.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB 3: GAADI HISTORY -->
+      <div id="osub-history" class="hidden">
+        <div class="card" style="margin-bottom:12px;">
+          <label style="font-size:12px;font-weight:800;display:block;margin-bottom:6px;">Search by Vehicle No. (Full or Last 4), Name or Phone</label>
+          <input id="hist-search" class="input" type="text" placeholder="e.g. 1234 or UP13 or Rahul..." />
+        </div>
+        <div id="hist-results"></div>
+      </div>
+
+      <!-- SUB 4: PASSES & WARRANTY -->
+      <div id="osub-passes" class="hidden">
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-size:15px;font-weight:900;margin-bottom:10px;">➕ Issue 4-Wash Pass or Warranty</div>
+          <div class="form-grid form-grid-2">
+            <div class="field"><label>Type</label>
+              <select id="pw-type" class="input">
+                <option value="pass">Monthly 4-Wash Pass (45 Days)</option>
+                <option value="Ceramic (1 Yr)">Ceramic Coating — 1 Year Warranty</option>
+                <option value="Graphene (2 Yr)">Graphene Coating — 2 Year Warranty</option>
+                <option value="Borophene (4 Yr)">Borophene Coating — 4 Year Warranty</option>
+                <option value="PPF (5 Yr)">PPF TPU — 5 Year Warranty</option>
+                <option value="PPF (7 Yr)">PPF Self-Healing — 7 Year Warranty</option>
+              </select>
+            </div>
+            <div class="field"><label>Vehicle Number *</label><input id="pw-vehno" class="input" type="text" placeholder="UP13 AB 1234" style="text-transform:uppercase;" /></div>
+            <div class="field"><label>Customer Name *</label><input id="pw-name" class="input" type="text" placeholder="Name" /></div>
+            <div class="field"><label>Phone</label><input id="pw-phone" class="input" type="tel" inputmode="numeric" placeholder="98XXXXXXXX" /></div>
+          </div>
+          <button type="button" data-action="pw-add" class="btn btn-red" style="width:100%;margin-top:10px;">🛡️ Save Pass / Warranty</button>
+        </div>
+        <div id="passes-list"></div>
+      </div>
+
+      <!-- SUB 5: EDIT RATES & SETTINGS -->
+      <div id="osub-rates" class="hidden">
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-size:15px;font-weight:900;margin-bottom:10px;">🏪 Studio Settings & Secret PIN</div>
+          <div class="form-grid form-grid-2">
+            <div class="field"><label>Studio Name</label><input id="set-name" class="input" type="text" /></div>
+            <div class="field"><label>Phone / WhatsApp</label><input id="set-phone" class="input" type="tel" /></div>
+            <div class="field"><label>UPI ID (for Dynamic QR)</label><input id="set-upi" class="input" type="text" placeholder="e.g. 9719424283@ybl" /></div>
+            <div class="field"><label>Instagram Handle (no @)</label><input id="set-insta" class="input" type="text" /></div>
+          </div>
+          <div class="field" style="margin-top:10px;"><label>Address</label><input id="set-addr" class="input" type="text" /></div>
+          <div class="field" style="margin-top:10px;">
+            <label>Google 5-Star Review Link</label>
+            <div style="display:flex;gap:8px;">
+              <input id="set-review" class="input" type="url" placeholder="https://g.page/r/..." style="flex:1;" />
+              <a id="set-review-test" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm" style="flex-shrink:0;">Test Link</a>
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label>Change Secret Owner PIN (4 to 6 Digits)</label>
+            <input id="set-pin" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="Enter new 4-6 digit PIN" />
+          </div>
+          <button type="button" data-action="save-settings" class="btn btn-red" style="width:100%;margin-top:12px;">💾 Save Studio Settings</button>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-size:15px;font-weight:900;margin-bottom:10px;">➕ Add New Custom Service</div>
+          <div class="form-grid form-grid-2">
+            <div class="field"><label>Service Name *</label><input id="ns-name" class="input" type="text" placeholder="e.g. Underbody Coating" /></div>
+            <div class="field"><label>Category</label>
+              <select id="ns-cat" class="input">
+                <option value="Bike / Bullet">Bike / Bullet</option>
+                <option value="Wash & Quick">Wash & Quick</option>
+                <option value="Interior">Interior</option>
+                <option value="Rubbing">Rubbing</option>
+                <option value="Coatings">Coatings</option>
+                <option value="PPF">PPF</option>
+                <option value="Add-Ons">Add-Ons</option>
+              </select>
+            </div>
+            <div class="field"><label>Bike Price (₹, 0 if N/A)</label><input id="ns-bike" class="input" type="number" inputmode="numeric" value="0" /></div>
+            <div class="field"><label>Hatchback Price (₹)</label><input id="ns-hatch" class="input" type="number" inputmode="numeric" value="0" /></div>
+            <div class="field"><label>Sedan Price (₹)</label><input id="ns-sedan" class="input" type="number" inputmode="numeric" value="0" /></div>
+            <div class="field"><label>SUV Price (₹)</label><input id="ns-suv" class="input" type="number" inputmode="numeric" value="0" /></div>
+          </div>
+          <button type="button" data-action="add-custom-svc" class="btn btn-jet" style="width:100%;margin-top:10px;">+ Add Service to Rate Card</button>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-size:15px;font-weight:900;margin-bottom:8px;">💰 Edit Live Service & Combo Rates</div>
+          <div id="rate-editor-list"></div>
+        </div>
+
+        <div class="card">
+          <div style="font-size:15px;font-weight:900;margin-bottom:10px;">☁️ Backup & Restore (iPhone Safe)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button type="button" data-action="export-json" class="btn btn-jet btn-sm">⬇️ Download JSON</button>
+            <button type="button" data-action="copy-json" class="btn btn-soft btn-sm">📋 Copy Backup Text</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              ⬆️ Import JSON File
+              <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button type="button" data-action="reset-rates" class="btn btn-soft btn-sm" style="color:var(--red);">↺ Reset Default Rates</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING ESTIMATE BAR ==================== -->
+  <div id="est-bar" class="est-bar hidden">
+    <div>
+      <div style="font-size:11px;color:#D1D6E0;font-weight:700;"><span id="est-count">0</span> <span data-i18n="itemsSelected">item(s) selected</span></div>
+      <div id="est-total" style="font-size:18px;font-weight:900;color:#F5CE72;">₹0</div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button type="button" data-action="clear-cart" class="btn btn-soft btn-sm" style="background:rgba(255,255,255,0.14);color:#FFF;border:none;" data-i18n="clear">Clear</button>
+      <button type="button" data-action="nav" data-tab="book" class="btn btn-red btn-sm" data-i18n="bookSlotArrow">Book Slot →</button>
+    </div>
+  </div>
+
+  <!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
+  <nav class="bottom-nav" aria-label="Main Navigation">
+    <div class="bnav-inner">
+      <button type="button" class="bnav-btn active" data-action="nav" data-tab="rates">
+        <span class="bnav-ico">📋</span><span data-i18n="navRates">Rate Card</span>
+      </button>
+      <button type="button" class="bnav-btn" data-action="nav" data-tab="offers">
+        <span class="bnav-ico">🏷️</span><span data-i18n="navOffers">Offers</span>
+      </button>
+      <button type="button" class="bnav-btn" data-action="nav" data-tab="gallery">
+        <span class="bnav-ico">✨</span><span data-i18n="navGallery">Gallery</span>
+      </button>
+      <button type="button" class="bnav-btn" data-action="nav" data-tab="book">
+        <span class="bnav-ico">📅</span><span data-i18n="navBook">Book</span>
+      </button>
+      <button type="button" id="bnav-owner" class="bnav-btn hidden" data-action="nav" data-tab="owner">
+        <span class="bnav-ico">🛡️</span><span data-i18n="navOwner">Owner</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== UNIFIED BUILT-IN TOUCH PIN MODAL ==================== -->
+  <div id="pin-modal" class="hidden" role="dialog" aria-modal="true" aria-label="Owner Access">
+    <div id="pin-card" class="pin-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:20px;">🔐</span>
+          <h2 style="font-size:17px;font-weight:900;" data-i18n="pinTitle">Owner Access</h2>
+        </div>
+        <button type="button" id="pin-close-btn" class="modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="pin-display-box">
+        <div id="pin-dots" class="pin-dots"></div>
+        <button type="button" id="pin-show-btn" class="btn btn-soft btn-sm" style="min-height:34px;padding:4px 9px;">Show</button>
+      </div>
+      <p id="pin-err" class="hidden" style="font-size:12px;font-weight:800;color:var(--red);margin-bottom:4px;">Incorrect PIN. Try again.</p>
+
+      <div class="pin-grid">
+        <button type="button" class="pin-key" data-pin-digit="1">1</button>
+        <button type="button" class="pin-key" data-pin-digit="2">2</button>
+        <button type="button" class="pin-key" data-pin-digit="3">3</button>
+        <button type="button" class="pin-key" data-pin-digit="4">4</button>
+        <button type="button" class="pin-key" data-pin-digit="5">5</button>
+        <button type="button" class="pin-key" data-pin-digit="6">6</button>
+        <button type="button" class="pin-key" data-pin-digit="7">7</button>
+        <button type="button" class="pin-key" data-pin-digit="8">8</button>
+        <button type="button" class="pin-key" data-pin-digit="9">9</button>
+        <button type="button" class="pin-key fn-key" id="pin-clear-btn">Clear</button>
+        <button type="button" class="pin-key" data-pin-digit="0">0</button>
+        <button type="button" class="pin-key fn-key" id="pin-back-btn">⌫</button>
+      </div>
+
+      <button type="button" id="pin-unlock-btn" class="btn btn-red" style="width:100%;margin-top:14px;min-height:48px;" data-i18n="unlockBtn">Unlock Owner Panel</button>
+    </div>
+  </div>
+
+  <!-- ==================== WHATSAPP READY-TO-SEND MODAL ==================== -->
+  <div id="wa-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="font-size:16px;font-weight:900;">💬 Ready to Send on WhatsApp</h3>
+        <button type="button" data-action="close-modal" data-modal="wa-modal" class="modal-close">×</button>
+      </div>
+      <pre id="wa-preview" style="white-space:pre-wrap;font-family:inherit;font-size:13px;background:var(--bg);padding:12px;border-radius:12px;border:1px solid var(--border);max-height:220px;overflow-y:auto;margin-bottom:12px;"></pre>
+      <div style="display:grid;grid-template-columns:1fr;gap:8px;">
+        <a id="wa-open-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green">💬 Open WhatsApp Now</a>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" data-action="wa-copy-msg" class="btn btn-soft btn-sm">📋 Copy Message</button>
+          <button type="button" data-action="wa-copy-link" class="btn btn-soft btn-sm">🔗 Copy WA Link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RECEIPT / CASH MEMO MODAL ==================== -->
+  <div id="receipt-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="font-size:16px;font-weight:900;">🧾 Cash Memo (Without GST)</h3>
+        <button type="button" data-action="close-modal" data-modal="receipt-modal" class="modal-close">×</button>
+      </div>
+      <div id="receipt-preview" style="background:var(--bg);padding:14px;border-radius:12px;border:1px dashed #9CA3AF;font-size:13px;line-height:1.5;margin-bottom:12px;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" data-action="print-receipt" class="btn btn-jet btn-sm">🖨️ Print Bill</button>
+        <button type="button" data-action="copy-text-bill" class="btn btn-soft btn-sm">📋 Copy Text Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD BEFORE/AFTER PHOTO MODAL (OWNER) ==================== -->
+  <div id="ba-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="font-size:16px;font-weight:900;">✨ Add Before & After Photo</h3>
+        <button type="button" data-action="close-modal" data-modal="ba-modal" class="modal-close">×</button>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label>Title *</label><input id="ba-title" class="input" type="text" placeholder="e.g. Scorpio N — Graphene Coating" /></div>
+        <div class="field"><label>Before Photo *</label><input id="ba-before-file" class="input" type="file" accept="image/*" /></div>
+        <div class="field"><label>After Photo *</label><input id="ba-after-file" class="input" type="file" accept="image/*" /></div>
+        <button type="button" data-action="save-ba-photo" class="btn btn-red">💾 Save to Gallery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Receipt Area -->
+  <div id="print-receipt-area"></div>
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== 1. CORE HELPERS (IST DATE, XSS, PHONE, CLIPBOARD, STORAGE, COMPRESS) ==================== */
+      const STORAGE_KEY = 'dpk_blackline_studio_v3';
+
+      function getLocalDateStr(d) {
+        const dt = d ? new Date(d) : new Date();
+        const y = dt.getFullYear();
+        const m = String(dt.getMonth() + 1).padStart(2, '0');
+        const day = String(dt.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function sanitizeIndianPhone(raw) {
+        let digits = String(raw || '').replace(/\D/g, '');
+        if (digits.startsWith('0')) digits = digits.replace(/^0+/, '');
+        if (digits.length === 10) return '91' + digits;
+        if (digits.length === 12 && digits.startsWith('91')) return digits;
+        return digits;
+      }
+
+      function formatINR(n) {
+        const num = Number(n) || 0;
+        return '₹' + num.toLocaleString('en-IN');
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      const SafeStorage = {
+        get(key) {
+          try { return localStorage.getItem(key); } catch (e) { return null; }
+        },
+        set(key, val) {
+          try {
+            localStorage.setItem(key, val);
+            return true;
+          } catch (e) {
+            toast('Storage full or restricted. Export JSON backup & clear old photos.');
+            return false;
+          }
+        }
+      };
+
+      function copyTextSafe(text) {
+        const fallback = () => {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            const ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            toast(ok ? 'Copied!' : 'Copy failed — select manually');
+          } catch (e) {
+            toast('Copy failed');
+          }
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast('Copied!')).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+
+      function compressImage(file, maxWidth, quality) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('File read error'));
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Image decode error'));
+            img.onload = () => {
+              let w = img.width, h = img.height;
+              if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+              const c = document.createElement('canvas');
+              c.width = w; c.height = h;
+              const ctx = c.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(c.toDataURL('image/jpeg', quality));
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /* ==================== 2. GENUINE SPEC-COMPLIANT OFFLINE QR GENERATOR (V2-V6, EC-M, BYTE MODE) ==================== */
+      const QRGen = (function () {
+        const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+        for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+        function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+        function rsPoly(deg) {
+          let p = [1];
+          for (let i = 0; i < deg; i++) {
+            const next = new Array(p.length + 1).fill(0);
+            for (let j = 0; j < p.length; j++) {
+              next[j] ^= p[j];
+              next[j + 1] ^= gfMul(p[j], EXP[i]);
+            }
+            p = next;
+          }
+          return p;
+        }
+        function rsEncode(data, ecLen) {
+          const gen = rsPoly(ecLen);
+          const msg = data.concat(new Array(ecLen).fill(0));
+          for (let i = 0; i < data.length; i++) {
+            const coef = msg[i];
+            if (coef !== 0) {
+              for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], coef);
+            }
+          }
+          return msg.slice(data.length);
+        }
+
+        // Versions 2..6 (EC Level M): [size, totalDataCW, ecPerBlock, blocks, alignPos]
+        const VER = [
+          null, null,
+          { v: 2, n: 25, dc: 28, ec: 16, blk: 1, al: [6, 18] },
+          { v: 3, n: 29, dc: 44, ec: 26, blk: 1, al: [6, 22] },
+          { v: 4, n: 33, dc: 64, ec: 18, blk: 2, al: [6, 26] },
+          { v: 5, n: 37, dc: 86, ec: 24, blk: 2, al: [6, 30] },
+          { v: 6, n: 41, dc: 108, ec: 16, blk: 4, al: [6, 34] }
+        ];
+
+        function build(text) {
+          const bytes = Array.from(new TextEncoder().encode(text));
+          let cfg = null;
+          for (let v = 2; v <= 6; v++) {
+            if (bytes.length + 2 <= VER[v].dc) { cfg = VER[v]; break; }
+          }
+          if (!cfg) cfg = VER[6];
+          const safeBytes = bytes.slice(0, cfg.dc - 2);
+
+          // Bit stream: Byte mode (0100) + 8-bit length + bytes + terminator
+          const bits = [];
+          const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+          pushBits(0b0100, 4);
+          pushBits(safeBytes.length, 8);
+          safeBytes.forEach(b => pushBits(b, 8));
+          for (let i = 0; i < 4 && bits.length < cfg.dc * 8; i++) bits.push(0);
+          while (bits.length % 8 !== 0) bits.push(0);
+          const cw = [];
+          for (let i = 0; i < bits.length; i += 8) {
+            let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+            cw.push(b);
+          }
+          let pad = 0;
+          while (cw.length < cfg.dc) { cw.push(pad % 2 === 0 ? 0xEC : 0x11); pad++; }
+
+          // Split into blocks & compute RS EC
+          const blkSize = Math.floor(cfg.dc / cfg.blk);
+          const dBlocks = [], eBlocks = [];
+          for (let b = 0; b < cfg.blk; b++) {
+            const slice = cw.slice(b * blkSize, (b + 1) * blkSize);
+            dBlocks.push(slice);
+            eBlocks.push(rsEncode(slice, cfg.ec));
+          }
+          const finalCW = [];
+          for (let i = 0; i < blkSize; i++) for (let b = 0; b < cfg.blk; b++) finalCW.push(dBlocks[b][i]);
+          for (let i = 0; i < cfg.ec; i++) for (let b = 0; b < cfg.blk; b++) finalCW.push(eBlocks[b][i]);
+
+          const n = cfg.n;
+          const mod = Array.from({ length: n }, () => new Int8Array(n)); // 0=empty, 1=black, -1=white
+          const isFn = Array.from({ length: n }, () => new Uint8Array(n));
+
+          function setFn(r, c, dark) {
+            if (r >= 0 && r < n && c >= 0 && c < n) { mod[r][c] = dark ? 1 : -1; isFn[r][c] = 1; }
+          }
+          function finder(r, c) {
+            for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+              const rr = r + dr, cc = c + dc;
+              if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+              const inB = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inB && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setFn(rr, cc, dark);
+            }
+          }
+          finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
+
+          // Alignment pattern
+          const ap = cfg.al[1];
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+            const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+            setFn(ap + dr, ap + dc, dark);
+          }
+
+          // Timing patterns
+          for (let i = 8; i < n - 8; i++) {
+            setFn(6, i, i % 2 === 0);
+            setFn(i, 6, i % 2 === 0);
+          }
+          setFn(n - 8, 8, true); // Dark module
+
+          // Reserve format areas
+          for (let i = 0; i < 9; i++) { if (!isFn[8][i]) isFn[8][i] = 1; if (!isFn[i][8]) isFn[i][8] = 1; }
+          for (let i = n - 8; i < n; i++) { isFn[8][i] = 1; isFn[i][8] = 1; }
+
+          // Place data bits (Mask 0: (r + c) % 2 === 0)
+          const bitArr = [];
+          finalCW.forEach(byte => { for (let i = 7; i >= 0; i--) bitArr.push((byte >> i) & 1); });
+          let bi = 0, up = true;
+          for (let c = n - 1; c >= 1; c -= 2) {
+            if (c === 6) c = 5;
+            for (let k = 0; k < n; k++) {
+              const r = up ? (n - 1 - k) : k;
+              for (let dc = 0; dc < 2; dc++) {
+                const cc = c - dc;
+                if (!isFn[r][cc]) {
+                  const bit = bi < bitArr.length ? bitArr[bi++] : 0;
+                  const masked = ((r + cc) % 2 === 0) ? (bit ^ 1) : bit;
+                  mod[r][cc] = masked ? 1 : -1;
+                }
+              }
+            }
+            up = !up;
+          }
+
+          // Format info for EC Level M (00) + Mask 0 (000) => 101010000010010 (0x5412)
+          const fmt = 0x5412;
+          const fb = (i) => ((fmt >> i) & 1) === 1;
+          for (let i = 0; i <= 5; i++) setFn(8, i, fb(14 - i));
+          setFn(8, 7, fb(8)); setFn(8, 8, fb(7)); setFn(7, 8, fb(6));
+          for (let i = 9; i <= 14; i++) setFn(14 - i, 8, fb(14 - i));
+          for (let i = 0; i < 8; i++) setFn(8, n - 1 - i, fb(i));
+          for (let i = 0; i < 7; i++) setFn(n - 7 + i, 8, fb(14 - i));
+
+          return mod;
+        }
+
+        function drawToCanvas(canvas, text) {
+          const mat = build(text);
+          const n = mat.length;
+          const quiet = 4;
+          const total = n + quiet * 2;
+          const size = canvas.width;
+          const scale = Math.floor(size / total);
+          const offset = Math.floor((size - total * scale) / 2);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, size, size);
+          ctx.fillStyle = '#000000';
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (mat[r][c] === 1) {
+                ctx.fillRect(offset + (c + quiet) * scale, offset + (r + quiet) * scale, scale, scale);
+              }
+            }
+          }
+        }
+        return { drawToCanvas };
+      })();
+
+      /* ==================== 3. DEFAULT LOCKED DATA (NO SUNFILM) ==================== */
+      function makeSvgDataUrl(bg1, bg2, label, sub, isAfter) {
+        const shine = isAfter
+          ? `<path d="M40 30 L120 30 L90 190 L10 190 Z" fill="rgba(255,255,255,0.22)"/><circle cx="290" cy="55" r="24" fill="rgba(255,220,120,0.45)"/>`
+          : `<path d="M50 80 Q150 55 260 95 T370 75" stroke="rgba(180,150,110,0.35)" stroke-width="14" fill="none"/><circle cx="140" cy="145" r="28" fill="rgba(120,90,60,0.28)"/>`;
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+          <rect width="400" height="250" fill="url(#g)"/>${shine}
+          <text x="200" y="122" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="900">${label}</text>
+          <text x="200" y="150" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="sans-serif" font-size="13" font-weight="700">${sub}</text>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const DEFAULT_SERVICES = [
+        // Bike / Bullet
+        { id:'b1', cat:'Bike / Bullet', name:'Bike Foam Wash', nameHi:'बाइक फोम वॉश', desc:'Foam Wash + Tyre Polish + Body Wax Included', descHi:'फोम वॉश + टायर पॉलिश + बॉडी वैक्स शामिल', time:'30 min', prices:{ bike:120, hatch:0, sedan:0, suv:0 }, active:true },
+        { id:'b2', cat:'Bike / Bullet', name:'Bike Step 1 Rubbing', nameHi:'बाइक स्टेप 1 रबिंग', desc:'Light Swirls & Shine', descHi:'हल्के स्क्रैच हटाना और शाइन', time:'1 hr', prices:{ bike:400, hatch:0, sedan:0, suv:0 }, active:true },
+        { id:'b3', cat:'Bike / Bullet', name:'Bike Step 2 Rubbing', nameHi:'बाइक स्टेप 2 रबिंग', desc:'Cut + Polish Deep Gloss', descHi:'कट + पॉलिश डीप ग्लॉस', time:'1.5 hrs', prices:{ bike:600, hatch:0, sedan:0, suv:0 }, active:true },
+        { id:'b4', cat:'Bike / Bullet', name:'Bike Ceramic Coating (1 Yr)', nameHi:'बाइक सिरेमिक कोटिंग (1 साल)', desc:'1 Year Warranty • High Gloss & Hydrophobic', descHi:'1 साल वारंटी • हाई ग्लॉस प्रोटेक्शन', time:'3 hrs', prices:{ bike:1000, hatch:0, sedan:0, suv:0 }, active:true },
+        { id:'b5', cat:'Bike / Bullet', name:'Bike Graphene Coating (2 Yr)', nameHi:'बाइक ग्राफीन कोटिंग (2 साल)', desc:'2 Year Warranty • Deep Mirror Protection', descHi:'2 साल वारंटी • डीप मिरर प्रोटेक्शन', time:'4 hrs', prices:{ bike:1500, hatch:0, sedan:0, suv:0 }, active:true },
+        { id:'b6', cat:'Bike / Bullet', name:'PPF — Bike Tank / Partial Kit', nameHi:'PPF — बाइक टैंक / पार्शियल किट', desc:'Scratch protection for Tank & Key Panels', descHi:'टैंक और मुख्य पैनल के लिए स्क्रैच सुरक्षा', time:'3 hrs', prices:{ bike:3500, hatch:0, sedan:0, suv:0 }, active:true },
+        { id:'b7', cat:'Bike / Bullet', name:'PPF — Full Bike / Bullet (TPU)', nameHi:'PPF — फुल बाइक / बुलेट (TPU)', desc:'Complete TPU Paint Protection Film', descHi:'पूरी बाइक के लिए TPU पेंट प्रोटेक्शन', time:'1 Day', prices:{ bike:8500, hatch:0, sedan:0, suv:0 }, active:true },
+
+        // Car Wash & Quick
+        { id:'c1', cat:'Wash & Quick', name:'Car Foam Wash', nameHi:'कार फोम वॉश', desc:'Snow Foam, Underbody Rinse, Vacuum & Tyre Polish', descHi:'स्नो फोम, वैक्यूम और टायर पॉलिश', time:'35–45 min', prices:{ bike:0, hatch:250, sedan:300, suv:350 }, active:true },
+        { id:'c2', cat:'Wash & Quick', name:'Headlight Restoration (Both)', nameHi:'हेडलाइट रिस्टोरेशन (दोनों)', desc:'Removes yellowing & haze for crystal clarity', descHi:'पीलापन हटाकर नई जैसी क्लैरिटी', time:'45 min', prices:{ bike:0, hatch:500, sedan:700, suv:800 }, active:true },
+
+        // Car Interior
+        { id:'i1', cat:'Interior', name:'Steam Cleaning (AC, Dash, Doors)', nameHi:'स्टीम क्लीनिंग (AC, डैश, डोर)', desc:'Antibacterial high-temp steam sanitization', descHi:'AC वेंट, डैशबोर्ड व डोर की स्टीम सफाई', time:'40 min', prices:{ bike:0, hatch:600, sedan:600, suv:600 }, active:true },
+        { id:'i2', cat:'Interior', name:'Tornador (Dashboard & Side Doors)', nameHi:'टॉर्नेडोर (डैशबोर्ड व साइड डोर)', desc:'Deep air-vortex crevice cleaning & dressing', descHi:'डैशबोर्ड और डोर पैनल की डीप सफाई', time:'1 hr', prices:{ bike:0, hatch:900, sedan:900, suv:900 }, active:true },
+        { id:'i3', cat:'Interior', name:'Normal Full Dry Clean', nameHi:'नॉर्मल फुल ड्राई क्लीन', desc:'Seats, Roof, Carpet, Mats & Dashboard', descHi:'सीट, छत, कारपेट और डैशबोर्ड सफाई', time:'2.5–3 hrs', prices:{ bike:0, hatch:1200, sedan:1600, suv:1800 }, active:true },
+        { id:'i4', cat:'Interior', name:'Tornador Full Interior Deep Clean', nameHi:'टॉर्नेडोर फुल इंटीरियर डीप क्लीन', desc:'Complete Tornador + Steam + Stain Removal', descHi:'टॉर्नेडोर + स्टीम के साथ पूरी डीप क्लीनिंग', time:'3–4 hrs', prices:{ bike:0, hatch:2200, sedan:2500, suv:2800 }, active:true },
+
+        // Car Rubbing
+        { id:'r1', cat:'Rubbing', name:'Step 1 Rubbing (Gloss Boost)', nameHi:'स्टेप 1 रबिंग (ग्लॉस बूस्ट)', desc:'Removes light swirls & restores shine', descHi:'हल्के स्क्रैच हटाना व चमक बढ़ाना', time:'2–3 hrs', prices:{ bike:0, hatch:1500, sedan:1800, suv:2200 }, active:true },
+        { id:'r2', cat:'Rubbing', name:'Step 2 Rubbing (Cut + Polish)', nameHi:'स्टेप 2 रबिंग (कट + पॉलिश)', desc:'Removes medium scratches & oxidation', descHi:'मध्यम स्क्रैच व डलनेस हटाना', time:'4–5 hrs', prices:{ bike:0, hatch:2500, sedan:3000, suv:3500 }, active:true },
+        { id:'r3', cat:'Rubbing', name:'Step 3 Rubbing (Full Correction)', nameHi:'स्टेप 3 रबिंग (फुल करेक्शन + सीलेंट)', desc:'Full Paint Correction + Protective Sealant', descHi:'कंप्लीट पेंट करेक्शन व सीलेंट फिनिश', time:'1 Day', prices:{ bike:0, hatch:3500, sedan:4200, suv:5000 }, active:true },
+
+        // Car Coatings
+        { id:'co1', cat:'Coatings', name:'Ceramic Coating (1 Year)', nameHi:'सिरेमिक कोटिंग (1 साल वारंटी)', desc:'Paint Prep Included • 1 Year Warranty', descHi:'पेंट प्रेप शामिल • 1 साल वारंटी', time:'1–2 Days', prices:{ bike:0, hatch:7500, sedan:9000, suv:11000 }, active:true },
+        { id:'co2', cat:'Coatings', name:'Graphene Coating (2 Year)', nameHi:'ग्राफीन कोटिंग (2 साल वारंटी)', desc:'Paint Prep Included • 2 Year Warranty', descHi:'पेंट प्रेप शामिल • 2 साल वारंटी', time:'2 Days', prices:{ bike:0, hatch:11000, sedan:13000, suv:15500 }, active:true },
+        { id:'co3', cat:'Coatings', name:'Borophene Coating (4 Year)', nameHi:'बोरोफीन कोटिंग (4 साल वारंटी)', desc:'Paint Prep Included • 4 Year Warranty', descHi:'पेंट प्रेप शामिल • 4 साल वारंटी', time:'2–3 Days', prices:{ bike:0, hatch:16000, sedan:19000, suv:22500 }, active:true },
+
+        // Car PPF
+        { id:'p1', cat:'PPF', name:'PPF — Front Impact Kit', nameHi:'PPF — फ्रंट इम्पैक्ट किट', desc:'Bumper, Bonnet, ORVMs & Door Cups', descHi:'बंपर, बोनट, ORVM और डोर कप सुरक्षा', time:'1 Day', prices:{ bike:0, hatch:14000, sedan:16000, suv:19000 }, active:true },
+        { id:'p2', cat:'PPF', name:'PPF — Full Body (TPU 5 Yr)', nameHi:'PPF — फुल बॉडी (TPU 5 साल)', desc:'Gloss / Matte TPU Paint Protection', descHi:'ग्लॉस / मैट TPU फुल बॉडी सुरक्षा', time:'2–3 Days', prices:{ bike:0, hatch:42000, sedan:48000, suv:58000 }, active:true },
+        { id:'p3', cat:'PPF', name:'PPF — Full Body (Self-Healing 7+ Yr)', nameHi:'PPF — फुल बॉडी (सेल्फ-हीलिंग 7+ साल)', desc:'Premium Self-Healing Top Coat TPU', descHi:'प्रीमियम सेल्फ-हीलिंग 7+ साल सुरक्षा', time:'3 Days', prices:{ bike:0, hatch:58000, sedan:65000, suv:78000 }, active:true },
+
+        // Car Quick Add-Ons (NO Sunfilm)
+        { id:'a1', cat:'Add-Ons', name:'Engine Bay Cleaning & Dressing', nameHi:'इंजन बे क्लीनिंग व ड्रेसिंग', desc:'Safe degreasing & satin dressing', descHi:'सुरक्षित इंजन सफाई व ड्रेसिंग', time:'30 min', prices:{ bike:0, hatch:400, sedan:500, suv:600 }, active:true },
+        { id:'a2', cat:'Add-Ons', name:'Hard-Water Glass / Windshield Polish', nameHi:'हार्ड-वॉटर ग्लास / विंडशील्ड पॉलिश', desc:'Removes hard-water spots for clear night drive', descHi:'कांच के पानी के दाग हटाकर क्लियर विजन', time:'45 min', prices:{ bike:0, hatch:600, sedan:800, suv:1000 }, active:true },
+        { id:'a3', cat:'Add-Ons', name:'Alloy & Tyre Deep Care', nameHi:'अलॉय व टायर डीप केयर', desc:'Iron fallout removal & long-lasting tyre gel', descHi:'अलॉय व्हील सफाई व टायर जेल कोटिंग', time:'30 min', prices:{ bike:0, hatch:300, sedan:400, suv:500 }, active:true }
+      ];
+
+      const DEFAULT_OFFERS = [
+        { id:'of1', name:'Quick Fresh Combo', nameHi:'क्विक फ्रेश कॉम्बो', desc:'Car Foam Wash + AC Steam Clean', descHi:'कार फोम वॉश + AC स्टीम क्लीन', prices:{ bike:0, hatch:750, sedan:800, suv:850 }, reg:{ bike:0, hatch:850, sedan:900, suv:950 } },
+        { id:'of2', name:'Full Refresh Combo', nameHi:'फुल रिफ्रेश कॉम्बो', desc:'Foam Wash + Normal Dry Clean + Step 1 Rubbing', descHi:'फोम वॉश + नॉर्मल ड्राई क्लीन + स्टेप 1 रबिंग', prices:{ bike:0, hatch:2650, sedan:3350, suv:3950 }, reg:{ bike:0, hatch:2950, sedan:3700, suv:4350 } },
+        { id:'of3', name:'Monthly 4-Wash Pass (45 Days)', nameHi:'मंथली 4-वॉश पास (45 दिन)', desc:'4 Foam Washes valid for 45 days', descHi:'45 दिनों के लिए 4 फोम वॉश', prices:{ bike:399, hatch:899, sedan:1099, suv:1299 }, reg:{ bike:480, hatch:1000, sedan:1200, suv:1400 } },
+        { id:'of4', name:'Bike Gloss Combo', nameHi:'बाइक ग्लॉस कॉम्बो', desc:'Bike Foam Wash + Bike Step 1 Rubbing', descHi:'बाइक फोम वॉश + बाइक स्टेप 1 रबिंग', prices:{ bike:450, hatch:0, sedan:0, suv:0 }, reg:{ bike:520, hatch:0, sedan:0, suv:0 } }
+      ];
+
+      const DEFAULT_GALLERY = [
+        { id:'g1', title:'Black SUV — 2-Step Rubbing & Graphene Coating', before: makeSvgDataUrl('#4B443C', '#2B2622', 'BEFORE', 'Swirl Marks & Dull Paint', false), after: makeSvgDataUrl('#111318', '#D9232E', 'AFTER', 'Mirror Gloss Graphene Finish', true) },
+        { id:'g2', title:'Car Interior — Tornador & Steam Deep Clean', before: makeSvgDataUrl('#6E5D4F', '#3E342C', 'BEFORE', 'Dusty Dash & Seat Stains', false), after: makeSvgDataUrl('#1F2937', '#0F766E', 'AFTER', 'Sanitized Showroom Interior', true) },
+        { id:'g3', title:'Headlight Restoration — Crystal Clarity', before: makeSvgDataUrl('#8A794D', '#4A412A', 'BEFORE', 'Yellow Oxidized Lens', false), after: makeSvgDataUrl('#0F172A', '#2563EB', 'AFTER', 'Crystal Clear Night Vision', true) }
+      ];
+
+      const DEFAULT_STATE = {
+        settings: {
+          name: 'DPK BLACKLINE STUDIO',
+          slogan: 'Drive Clean, Drive Premium',
+          address: 'Old GT Road, Near Royal Enfield Showroom, Khurja, UP - 203131',
+          phone: '9719424283',
+          instagram: 'dpkblacklinestudio',
+          upiId: '9719424283@ybl',
+          reviewLink: '',
+          ownerPin: '1234',
+          lang: 'en',
+          qrPhoto: '',
+          nextBillNo: 1001
+        },
+        services: DEFAULT_SERVICES,
+        offers: DEFAULT_OFFERS,
+        gallery: DEFAULT_GALLERY,
+        jobs: [],
+        passes: []
+      };
+
+      const I18N = {
+        en: {
+          lockExit:'Lock & Exit', heroBadge:'Premium Car & Bike Detailing', heroHours:'Open 10 AM – 8 PM',
+          callNow:'Call Now', selectVehicle:'Select Vehicle Type',
+          vehBike:'Bike / Bullet', vehHatch:'Hatchback', vehSedan:'Sedan / 5-SUV', vehSuv:'SUV / 7-Seater',
+          vehNote:'💡 Compact 5-Seater SUV (Nexon, Brezza) = Sedan rate | 7-Seater (Scorpio, Fortuner, Innova) = SUV rate',
+          offersTitle:'Value Combos & Monthly Passes', bonusTag:'COATING BONUS',
+          bonusText:'FREE 1st Maintenance Wash + AC Steam Clean with any Ceramic, Graphene, or Borophene Coating!',
+          galleryTitle:'Before & After Results', galleryHint:'Slide left or right on any photo to compare Before & After detailing finish.',
+          instaCtaTitle:'See Daily Detailing Reels on Instagram',
+          bookTitle:'Book Your Detailing Slot', lblName:'Customer Name *', lblPhone:'Mobile Number *',
+          lblVehNo:'Vehicle Number', lblVehModel:'Car / Bike Model', lblDate:'Preferred Date', lblSlot:'Time Slot', lblNotes:'Notes (Optional)',
+          btnSendWA:'Send Booking on WhatsApp', btnSaveCounter:'Save to Studio Counter',
+          itemsSelected:'item(s) selected', clear:'Clear', bookSlotArrow:'Book Slot →',
+          navRates:'Rate Card', navOffers:'Offers', navGallery:'Gallery', navBook:'Book', navOwner:'Owner',
+          pinTitle:'Owner Access', unlockBtn:'Unlock Owner Panel',
+          ownerBadge:'Owner Control Center', ownerTitle:'Counter, PhonePe QR, History & Rates',
+          osubBilling:'🧾 Counter & Bills', osubQrpay:'📱 PhonePe / UPI QR', osubHistory:'🚘 Gaadi History',
+          osubPasses:'🛡️ Passes & Warranty', osubRates:'⚙️ Edit Rates & Settings'
+        },
+        hi: {
+          lockExit:'लॉक और बाहर', heroBadge:'प्रीमियम कार व बाइक डिटेलिंग', heroHours:'सुबह 10 – रात 8 बजे',
+          callNow:'कॉल करें', selectVehicle:'वाहन का प्रकार चुनें',
+          vehBike:'बाइक / बुलेट', vehHatch:'हैचबैक कार', vehSedan:'सेडान / 5-SUV', vehSuv:'SUV / 7-सीटर',
+          vehNote:'💡 कॉम्पैक्ट 5-सीटर SUV (Nexon, Brezza) = सेडान रेट | 7-सीटर (Scorpio, Fortuner, Innova) = SUV रेट',
+          offersTitle:'स्पेशल कॉम्बो और मंथली पास', bonusTag:'कोटिंग बोनस',
+          bonusText:'किसी भी सिरेमिक, ग्राफीन या बोरोफीन कोटिंग के साथ पहला मेंटेनेंस वॉश + AC स्टीम क्लीन बिल्कुल FREE!',
+          galleryTitle:'बिफोर और आफ्टर रिजल्ट्स', galleryHint:'बिफोर और आफ्टर फिनिश देखने के लिए फोटो पर स्लाइडर बाएं-दाएं खिसकाएं।',
+          instaCtaTitle:'रोज़ाना डिटेलिंग रील्स इंस्टाग्राम पर देखें',
+          bookTitle:'अपना डिटेलिंग स्लॉट बुक करें', lblName:'ग्राहक का नाम *', lblPhone:'मोबाइल नंबर *',
+          lblVehNo:'गाड़ी नंबर', lblVehModel:'कार / बाइक मॉडल', lblDate:'तारीख चुनें', lblSlot:'टाइम स्लॉट', lblNotes:'नोट (वैकल्पिक)',
+          btnSendWA:'WhatsApp पर बुकिंग भेजें', btnSaveCounter:'स्टूडियो काउंटर में सेव करें',
+          itemsSelected:'सर्विस चुनी गई', clear:'हटाएं', bookSlotArrow:'स्लॉट बुक करें →',
+          navRates:'रेट कार्ड', navOffers:'ऑफर्स', navGallery:'गैलरी', navBook:'बुक करें', navOwner:'ओनर',
+          pinTitle:'ओनर लॉगिन', unlockBtn:'ओनर पैनल अनलॉक करें',
+          ownerBadge:'ओनर कंट्रोल पैनल', ownerTitle:'काउंटर बिल, PhonePe QR, हिस्ट्री व रेट्स',
+          osubBilling:'🧾 काउंटर व बिल', osubQrpay:'📱 PhonePe / UPI QR', osubHistory:'🚘 गाड़ी हिस्ट्री',
+          osubPasses:'🛡️ पास व वारंटी', osubRates:'⚙️ रेट बदलें व सेटिंग्स'
+        }
+      };
+
+      /* ==================== 4. RUNTIME STATE ==================== */
+      let state = null;
+      let activeTab = 'rates', activeOwnerSub = 'billing', selectedVehicle = 'hatch', selectedCat = 'All';
+      let cart = [], ownerUnlocked = false, enteredPin = '', showPinDigits = false;
+      let jobFilter = 'today', counterItems = [], qrMode = 'dynamic';
+      let currentWaMsg = '', currentWaUrl = '', currentReceiptText = '';
+      let brandTapCount = 0, brandTapTimer = null, brandHoldTimer = null, brandHoldTriggered = false;
+
+      function loadState() {
+        const raw = SafeStorage.get(STORAGE_KEY);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            state = {
+              settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
+              services: Array.isArray(parsed.services) && parsed.services.length ? parsed.services : JSON.parse(JSON.stringify(DEFAULT_SERVICES)),
+              offers: Array.isArray(parsed.offers) && parsed.offers.length ? parsed.offers : JSON.parse(JSON.stringify(DEFAULT_OFFERS)),
+              gallery: Array.isArray(parsed.gallery) && parsed.gallery.length ? parsed.gallery : JSON.parse(JSON.stringify(DEFAULT_GALLERY)),
+              jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
+              passes: Array.isArray(parsed.passes) ? parsed.passes : []
+            };
+            return;
+          } catch (e) { /* fallback */ }
+        }
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+
+      function saveState() {
+        SafeStorage.set(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      /* ==================== 5. LANGUAGE & BRANDING ==================== */
+      function applyLanguage() {
+        const lang = state.settings.lang === 'hi' ? 'hi' : 'en';
+        const dict = I18N[lang];
+        document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+        document.getElementById('lang-hi').classList.toggle('active', lang === 'hi');
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.dataset.i18n;
+          if (dict[k]) el.textContent = dict[k];
+        });
+        renderServices();
+        renderOffers();
+        renderBookSummary();
+      }
+
+      function renderBranding() {
+        const s = state.settings;
+        document.getElementById('hdr-name').textContent = s.name;
+        document.getElementById('hdr-slogan').textContent = s.slogan;
+        document.getElementById('hero-name').textContent = s.name;
+        document.getElementById('hero-slogan').textContent = s.slogan;
+        document.getElementById('hero-addr').textContent = s.address;
+        document.getElementById('hero-call').href = 'tel:+91' + sanitizeIndianPhone(s.phone).replace(/^91/, '');
+        const instaUrl = 'https://instagram.com/' + encodeURIComponent(s.instagram || 'dpkblacklinestudio');
+        document.getElementById('hero-insta').href = instaUrl;
+        document.getElementById('hero-insta').textContent = '📸 @' + (s.instagram || 'dpkblacklinestudio');
+        document.getElementById('gallery-insta-link').href = instaUrl;
+        document.getElementById('gallery-insta-link').textContent = '📸 Follow @' + (s.instagram || 'dpkblacklinestudio');
+      }
+
+      /* ==================== 6. NAVIGATION & LOCK UI ==================== */
+      function updateLockUI() {
+        document.getElementById('owner-lock-exit-btn').classList.toggle('hidden', !ownerUnlocked);
+        document.getElementById('bnav-owner').classList.toggle('hidden', !ownerUnlocked);
+        document.getElementById('btn-open-add-ba').classList.toggle('hidden', !ownerUnlocked);
+      }
+
+      function switchTab(tab) {
+        if (tab === 'owner' && !ownerUnlocked) { openPinModal(); return; }
+        activeTab = tab;
+        ['rates', 'offers', 'gallery', 'book', 'owner'].forEach(t => {
+          document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.bnav-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        if (tab === 'book') renderBookSummary();
+        if (tab === 'gallery') renderGallery();
+        if (tab === 'owner') renderOwnerTab();
+        updateEstBar();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ==================== 7. RATE CARD & CART SYNC ==================== */
+      function setVehicle(veh) {
+        selectedVehicle = veh;
+        selectedCat = 'All';
+        document.querySelectorAll('.veh-btn').forEach(b => b.classList.toggle('active', b.dataset.veh === veh));
+
+        // Recalculate cart prices & remove incompatible items
+        let removed = 0;
+        const nextCart = [];
+        cart.forEach(item => {
+          const src = item.isOffer
+            ? state.offers.find(o => o.id === item.id)
+            : state.services.find(s => s.id === item.id);
+          const p = src && src.prices ? Number(src.prices[veh] || 0) : 0;
+          if (p > 0) nextCart.push({ ...item, price: p });
+          else removed++;
+        });
+        cart = nextCart;
+        if (removed > 0) toast(`${removed} incompatible item(s) removed for ${veh.toUpperCase()}`);
+
+        renderServices();
+        renderOffers();
+        updateEstBar();
+      }
+
+      function renderServices() {
+        const lang = state.settings.lang === 'hi' ? 'hi' : 'en';
+        const avail = state.services.filter(s => s.active !== false && Number(s.prices[selectedVehicle] || 0) > 0);
+        const cats = ['All', ...new Set(avail.map(s => s.cat))];
+        if (!cats.includes(selectedCat)) selectedCat = 'All';
+
+        document.getElementById('cat-pills').innerHTML = cats.map(c =>
+          `<button type="button" class="cat-pill${c === selectedCat ? ' active' : ''}" data-action="set-cat" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+        ).join('');
+
+        const filtered = selectedCat === 'All' ? avail : avail.filter(s => s.cat === selectedCat);
+        document.getElementById('svc-list').innerHTML = filtered.map(s => {
+          const price = Number(s.prices[selectedVehicle] || 0);
+          const inCart = cart.some(i => i.id === s.id);
+          const title = lang === 'hi' && s.nameHi ? s.nameHi : s.name;
+          const desc = lang === 'hi' && s.descHi ? s.descHi : s.desc;
+          return `<div class="svc-card${inCart ? ' in-cart' : ''}">
+            <div class="svc-info">
+              <span class="svc-cat-tag">${escapeHtml(s.cat)}</span>
+              <div class="svc-name">${escapeHtml(title)}</div>
+              <div class="svc-desc">${escapeHtml(desc || '')}</div>
+              ${s.time ? `<div class="svc-meta">⏱ ${escapeHtml(s.time)}</div>` : ''}
+            </div>
+            <div class="svc-right">
+              <div class="svc-price">${formatINR(price)}</div>
+              <button type="button" class="add-btn${inCart ? ' added' : ''}" data-action="toggle-cart" data-id="${escapeHtml(s.id)}">${inCart ? '✓ Added' : '+ Add'}</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function renderOffers() {
+        const lang = state.settings.lang === 'hi' ? 'hi' : 'en';
+        const html = state.offers.map(o => {
+          const p = Number(o.prices[selectedVehicle] || 0);
+          const r = Number(o.reg[selectedVehicle] || 0);
+          if (p <= 0) return '';
+          const save = Math.max(0, r - p);
+          const inCart = cart.some(i => i.id === o.id);
+          const title = lang === 'hi' && o.nameHi ? o.nameHi : o.name;
+          const desc = lang === 'hi' && o.descHi ? o.descHi : o.desc;
+          return `<div class="offer-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <div style="font-size:15.5px;font-weight:900;">${escapeHtml(title)}</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">${escapeHtml(desc)}</div>
+              </div>
+              ${save > 0 ? `<span class="offer-save">Save ${formatINR(save)}</span>` : ''}
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;">
+              <div class="offer-price-row" style="margin-top:0;">
+                <span class="offer-now">${formatINR(p)}</span>
+                ${r > p ? `<span class="offer-reg">${formatINR(r)}</span>` : ''}
+              </div>
+              <button type="button" class="add-btn${inCart ? ' added' : ''}" data-action="toggle-offer" data-id="${escapeHtml(o.id)}">${inCart ? '✓ Added' : '+ Add Combo'}</button>
+            </div>
+          </div>`;
+        }).join('');
+        document.getElementById('offers-list').innerHTML = html || `<div class="card" style="text-align:center;color:var(--muted);font-weight:700;">Switch vehicle type on Rate Card to see combos for that vehicle.</div>`;
+      }
+
+      function updateEstBar() {
+        const bar = document.getElementById('est-bar');
+        const total = cart.reduce((a, b) => a + Number(b.price || 0), 0);
+        document.getElementById('est-count').textContent = cart.length;
+        document.getElementById('est-total').textContent = formatINR(total);
+        const show = cart.length > 0 && (activeTab === 'rates' || activeTab === 'offers');
+        bar.classList.toggle('hidden', !show);
+      }
+
+      /* ==================== 8. GALLERY (SMOOTH NATIVE RANGE SLIDER) ==================== */
+      function renderGallery() {
+        document.getElementById('gallery-list').innerHTML = state.gallery.map(g => `
+          <div class="ba-card">
+            <div class="ba-stage" data-ba-id="${escapeHtml(g.id)}">
+              <img class="ba-img" src="${g.before}" alt="Before" />
+              <div class="ba-after-wrap" style="clip-path:inset(0 0 0 50%);">
+                <img class="ba-img" src="${g.after}" alt="After" />
+              </div>
+              <span class="ba-tag before">BEFORE</span>
+              <span class="ba-tag after">AFTER</span>
+              <div class="ba-divider" style="left:50%;"></div>
+              <div class="ba-handle" style="left:50%;">↔</div>
+              <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Before and After slider" />
+            </div>
+            <div style="padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="font-size:13.5px;font-weight:800;">${escapeHtml(g.title)}</div>
+              ${ownerUnlocked && !['g1','g2','g3'].includes(g.id) ? `<button type="button" data-action="del-ba" data-id="${escapeHtml(g.id)}" class="btn btn-soft btn-sm" style="color:var(--red);">🗑️</button>` : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      /* ==================== 9. BOOKING & WHATSAPP MODAL ==================== */
+      function renderBookSummary() {
+        const box = document.getElementById('book-cart-summary');
+        const dateEl = document.getElementById('bk-date');
+        if (!dateEl.value) dateEl.value = getLocalDateStr();
+        if (!cart.length) {
+          box.innerHTML = `<div style="padding:10px 12px;background:var(--bg);border-radius:12px;font-size:12.5px;color:var(--muted);font-weight:700;">No services selected yet — you can still send a general inquiry or pick services from Rate Card.</div>`;
+          return;
+        }
+        const total = cart.reduce((a, b) => a + Number(b.price || 0), 0);
+        box.innerHTML = `<div style="padding:11px 12px;background:#FFF5F5;border:1.5px solid #FECACA;border-radius:12px;">
+          <div style="font-size:12px;font-weight:900;color:var(--red);margin-bottom:6px;">Selected Services (${selectedVehicle.toUpperCase()}):</div>
+          ${cart.map(i => `<div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:3px;"><span>• ${escapeHtml(i.name)}</span><span>${formatINR(i.price)}</span></div>`).join('')}
+          <div style="display:flex;justify-content:space-between;border-top:1px solid #FCA5A5;margin-top:6px;padding-top:6px;font-size:14px;font-weight:900;"><span>Estimated Total</span><span>${formatINR(total)}</span></div>
+        </div>`;
+      }
+
+      function openWaModal(phoneRaw, message) {
+        const cleanPhone = sanitizeIndianPhone(phoneRaw);
+        currentWaMsg = message;
+        currentWaUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
+        document.getElementById('wa-preview').textContent = message;
+        document.getElementById('wa-open-link').href = currentWaUrl;
+        openModal('wa-modal');
+      }
+
+      /* ==================== 10. OWNER PANEL (5 SUB-TABS) ==================== */
+      function renderOwnerTab() {
+        ['billing', 'qrpay', 'history', 'passes', 'rates'].forEach(s => {
+          document.getElementById('osub-' + s).classList.toggle('hidden', s !== activeOwnerSub);
+        });
+        document.querySelectorAll('.osub-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === activeOwnerSub));
+        if (activeOwnerSub === 'billing') renderCounterBilling();
+        else if (activeOwnerSub === 'qrpay') renderQrPay();
+        else if (activeOwnerSub === 'history') renderHistory();
+        else if (activeOwnerSub === 'passes') renderPasses();
+        else if (activeOwnerSub === 'rates') renderSettingsAndRates();
+      }
+
+      function populateCounterServiceSelect() {
+        const vt = document.getElementById('cb-vehtype').value;
+        const sel = document.getElementById('cb-svc-select');
+        const list = state.services.filter(s => s.active !== false && Number(s.prices[vt] || 0) > 0);
+        sel.innerHTML = list.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} — ${formatINR(s.prices[vt])}</option>`).join('');
+      }
+
+      function renderCounterItems() {
+        const list = document.getElementById('cb-items-list');
+        if (!counterItems.length) {
+          list.innerHTML = `<div style="font-size:12px;color:var(--muted);">No services added to bill yet.</div>`;
+        } else {
+          list.innerHTML = counterItems.map((it, idx) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--bg);border-radius:10px;margin-bottom:5px;font-size:13px;font-weight:700;">
+              <span>${escapeHtml(it.name)}</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span>${formatINR(it.price)}</span>
+                <button type="button" data-action="cb-rem-item" data-idx="${idx}" style="min-height:28px;color:var(--red);font-weight:900;">✕</button>
+              </div>
+            </div>`).join('');
+        }
+        const sub = counterItems.reduce((a, b) => a + Number(b.price || 0), 0);
+        const disc = Math.max(0, Number(document.getElementById('cb-disc').value || 0));
+        document.getElementById('cb-total-disp').textContent = formatINR(Math.max(0, sub - disc));
+      }
+
+      function renderCounterBilling() {
+        populateCounterServiceSelect();
+        renderCounterItems();
+        const today = getLocalDateStr();
+        const todayJobs = state.jobs.filter(j => j.date === today);
+        const todayRev = todayJobs.filter(j => j.paid).reduce((a, b) => a + Number(b.total || 0), 0);
+        const pendAmt = state.jobs.filter(j => !j.paid).reduce((a, b) => a + Number(b.total || 0), 0);
+        document.getElementById('kpi-rev').textContent = formatINR(todayRev);
+        document.getElementById('kpi-jobs').textContent = todayJobs.length;
+        document.getElementById('kpi-pend').textContent = formatINR(pendAmt);
+
+        const filtered = state.jobs.filter(j => {
+          if (jobFilter === 'today') return j.date === today;
+          if (jobFilter === 'pending') return !j.paid;
+          return true;
+        });
+
+        document.getElementById('jobs-list').innerHTML = filtered.length ? filtered.map(j => `
+          <div class="job-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <span style="font-size:11px;font-weight:900;color:var(--muted);">${escapeHtml(j.billNo)} • ${escapeHtml(j.date)}</span>
+                <div style="font-size:15px;font-weight:900;margin-top:2px;">${escapeHtml(j.name)}</div>
+              </div>
+              <span class="status-pill ${j.paid ? 'st-paid' : 'st-pending'}">${j.paid ? 'PAID (' + escapeHtml(j.payMode) + ')' : 'PENDING'}</span>
+            </div>
+            <div style="margin:6px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${j.vehNo ? `<span class="hsrp-plate"><span class="hsrp-ind">IND</span>${escapeHtml(j.vehNo)}</span>` : ''}
+              <span style="font-size:12px;color:var(--muted);font-weight:700;">📞 ${escapeHtml(j.phone)}</span>
+            </div>
+            <div style="font-size:12.5px;color:#374151;margin:6px 0;">${j.items.map(i => escapeHtml(i.name)).join(', ')}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:8px;margin-top:8px;">
+              <span style="font-size:17px;font-weight:900;color:var(--jet);">${formatINR(j.total)}</span>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" data-action="job-wa-bill" data-id="${escapeHtml(j.id)}" class="btn btn-green btn-sm">💬 Done & Send</button>
+                <button type="button" data-action="job-receipt" data-id="${escapeHtml(j.id)}" class="btn btn-soft btn-sm">🧾 Bill</button>
+                <button type="button" data-action="job-qr" data-amt="${j.total}" class="btn btn-soft btn-sm">📱 QR</button>
+                ${!j.paid ? `<button type="button" data-action="job-mark-paid" data-id="${escapeHtml(j.id)}" class="btn btn-jet btn-sm">✓ Paid</button>` : ''}
+                <button type="button" data-action="job-del" data-id="${escapeHtml(j.id)}" class="btn btn-soft btn-sm" style="color:var(--red);">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `).join('') : `<div class="card" style="text-align:center;color:var(--muted);font-weight:700;">No bills found for this filter.</div>`;
+      }
+
+      function renderQrPay() {
+        document.getElementById('qrmode-dyn').className = qrMode === 'dynamic' ? 'btn btn-red btn-sm' : 'btn btn-soft btn-sm';
+        document.getElementById('qrmode-img').className = qrMode === 'photo' ? 'btn btn-red btn-sm' : 'btn btn-soft btn-sm';
+        document.getElementById('qr-dyn-wrap').classList.toggle('hidden', qrMode !== 'dynamic');
+        document.getElementById('qr-photo-wrap').classList.toggle('hidden', qrMode !== 'photo');
+
+        if (qrMode === 'dynamic') {
+          const amt = Number(document.getElementById('qr-custom-amt').value || 0);
+          const pa = state.settings.upiId || '9719424283@ybl';
+          const pn = encodeURIComponent(state.settings.name || 'DPK BLACKLINE STUDIO');
+          const upiUrl = `upi://pay?pa=${encodeURIComponent(pa)}&pn=${pn}${amt > 0 ? '&am=' + amt : ''}&cu=INR`;
+          QRGen.drawToCanvas(document.getElementById('upi-qr-canvas'), upiUrl);
+          document.getElementById('qr-upi-label').textContent = `${pa}${amt > 0 ? ' • ' + formatINR(amt) : ''}`;
+        } else {
+          const prev = document.getElementById('qr-photo-preview');
+          prev.innerHTML = state.settings.qrPhoto
+            ? `<img src="${state.settings.qrPhoto}" alt="PhonePe QR" style="max-width:260px;width:100%;border-radius:14px;border:2px solid var(--jet);" />`
+            : `<div style="padding:24px;background:var(--bg);border-radius:14px;color:var(--muted);font-size:13px;font-weight:700;">No PhonePe QR photo uploaded yet.</div>`;
+        }
+      }
+
+      function renderHistory() {
+        const q = (document.getElementById('hist-search').value || '').trim().toLowerCase();
+        const matches = state.jobs.filter(j =>
+          !q ||
+          (j.vehNo && j.vehNo.toLowerCase().includes(q)) ||
+          (j.name && j.name.toLowerCase().includes(q)) ||
+          (j.phone && j.phone.includes(q))
+        );
+        const byVeh = {};
+        matches.forEach(j => {
+          const key = (j.vehNo || j.phone || j.name).toUpperCase();
+          if (!byVeh[key]) byVeh[key] = { vehNo: j.vehNo || 'N/A', name: j.name, phone: j.phone, visits: [], total: 0 };
+          byVeh[key].visits.push(j);
+          byVeh[key].total += Number(j.total || 0);
+        });
+        const list = Object.values(byVeh);
+        document.getElementById('hist-results').innerHTML = list.length ? list.map(v => `
+          <div class="card" style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="hsrp-plate"><span class="hsrp-ind">IND</span>${escapeHtml(v.vehNo)}</span>
+              <span style="font-size:13px;font-weight:900;color:var(--green);">${v.visits.length} Visit(s) • ${formatINR(v.total)}</span>
+            </div>
+            <div style="font-size:14px;font-weight:800;margin-bottom:6px;">${escapeHtml(v.name)} (${escapeHtml(v.phone)})</div>
+            ${v.visits.map(j => `<div style="font-size:12px;padding:6px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;">
+              <span>${escapeHtml(j.date)} — ${j.items.map(i => escapeHtml(i.name)).join(', ')}</span>
+              <strong>${formatINR(j.total)}</strong>
+            </div>`).join('')}
+          </div>
+        `).join('') : `<div class="card" style="text-align:center;color:var(--muted);font-weight:700;">No vehicle history found.</div>`;
+      }
+
+      function renderPasses() {
+        document.getElementById('passes-list').innerHTML = state.passes.length ? state.passes.map(p => `
+          <div class="card" style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="hsrp-plate"><span class="hsrp-ind">IND</span>${escapeHtml(p.vehNo)}</span>
+              <button type="button" data-action="pw-del" data-id="${escapeHtml(p.id)}" class="btn btn-soft btn-sm" style="color:var(--red);">🗑️</button>
+            </div>
+            <div style="font-size:14.5px;font-weight:900;margin-top:6px;">${escapeHtml(p.type === 'pass' ? 'Monthly 4-Wash Pass' : p.type + ' Warranty')}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(p.name)} • ${escapeHtml(p.phone)} • Issued: ${escapeHtml(p.date)}</div>
+            ${p.type === 'pass' ? `
+              <div class="wash-dots">
+                ${[1,2,3,4].map(n => `<button type="button" data-action="pw-toggle-wash" data-id="${escapeHtml(p.id)}" data-n="${n}" class="wash-dot${n <= p.used ? ' used' : ''}">${n <= p.used ? '✓' : n}</button>`).join('')}
+              </div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--muted);">Tap circle to mark wash used (${p.used}/4 used)</div>
+            ` : `<div style="margin-top:8px;"><span class="status-pill st-paid">Active Warranty</span></div>`}
+          </div>
+        `).join('') : `<div class="card" style="text-align:center;color:var(--muted);font-weight:700;">No passes or warranties issued yet.</div>`;
+      }
+
+      function renderSettingsAndRates() {
+        const s = state.settings;
+        document.getElementById('set-name').value = s.name;
+        document.getElementById('set-phone').value = s.phone;
+        document.getElementById('set-upi').value = s.upiId;
+        document.getElementById('set-insta').value = s.instagram;
+        document.getElementById('set-addr').value = s.address;
+        document.getElementById('set-review').value = s.reviewLink || '';
+        document.getElementById('set-review-test').href = s.reviewLink || '#';
+        document.getElementById('set-pin').value = '';
+
+        document.getElementById('rate-editor-list').innerHTML = state.services.map(sv => `
+          <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:13px;">${escapeHtml(sv.name)}</strong>
+              <button type="button" data-action="toggle-svc-active" data-id="${escapeHtml(sv.id)}" class="btn btn-soft btn-sm">${sv.active !== false ? '👁️ Visible' : '🚫 Hidden'}</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+              ${['bike','hatch','sedan','suv'].map(v => `
+                <div>
+                  <div style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;">${v}</div>
+                  <input type="number" inputmode="numeric" class="input" style="min-height:38px;padding:6px 8px;" value="${sv.prices[v] || 0}" data-rate-id="${escapeHtml(sv.id)}" data-rate-veh="${v}" />
+                </div>`).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      /* ==================== 11. MODALS & RECEIPT ==================== */
+      function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+      function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+      function openReceiptModal(job) {
+        const s = state.settings;
+        const itemsHtml = job.items.map(i => `<div style="display:flex;justify-content:space-between;"><span>${escapeHtml(i.name)}</span><span>${formatINR(i.price)}</span></div>`).join('');
+        const html = `
+          <div style="text-align:center;border-bottom:1px dashed #666;padding-bottom:8px;margin-bottom:8px;">
+            <strong style="font-size:16px;">${escapeHtml(s.name)}</strong><br/>
+            <span style="font-size:11px;">${escapeHtml(s.address)}</span><br/>
+            <span style="font-size:11px;">Phone: ${escapeHtml(s.phone)} | @${escapeHtml(s.instagram)}</span><br/>
+            <strong style="font-size:12px;">CASH MEMO / BILL (WITHOUT GST)</strong>
+          </div>
+          <div>Bill No: <strong>${escapeHtml(job.billNo)}</strong> | Date: ${escapeHtml(job.date)}</div>
+          <div>Customer: <strong>${escapeHtml(job.name)}</strong> (${escapeHtml(job.phone)})</div>
+          ${job.vehNo ? `<div>Vehicle: <strong>${escapeHtml(job.vehNo)}</strong></div>` : ''}
+          <div style="border-top:1px dashed #666;border-bottom:1px dashed #666;margin:8px 0;padding:8px 0;">${itemsHtml}</div>
+          ${job.discount > 0 ? `<div style="display:flex;justify-content:space-between;"><span>Discount</span><span>-${formatINR(job.discount)}</span></div>` : ''}
+          <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;margin-top:4px;"><span>GRAND TOTAL</span><span>${formatINR(job.total)}</span></div>
+          <div style="font-size:11px;margin-top:4px;">No GST Charged • Payment: ${escapeHtml(job.payMode)}</div>
+          <div style="text-align:center;font-size:11px;margin-top:10px;">Thank you for visiting ${escapeHtml(s.name)}!</div>
+        `;
+        document.getElementById('receipt-preview').innerHTML = html;
+        document.getElementById('print-receipt-area').innerHTML = html;
+        currentReceiptText = `${s.name}\nCASH MEMO (Without GST)\nBill: ${job.billNo} | Date: ${job.date}\nCustomer: ${job.name} (${job.phone})${job.vehNo ? '\nVehicle: ' + job.vehNo : ''}\n---\n${job.items.map(i => `• ${i.name}: ${formatINR(i.price)}`).join('\n')}${job.discount > 0 ? `\nDiscount: -${formatINR(job.discount)}` : ''}\nGrand Total: ${formatINR(job.total)} (No GST Charged)\nAddress: ${s.address}\nInstagram: @${s.instagram}`;
+        openModal('receipt-modal');
+      }
+
+      /* ==================== 12. BUILT-IN PIN KEYPAD & SECRET 5-TAP / 2.5s LONG-PRESS ==================== */
+      function openPinModal() {
+        enteredPin = '';
+        showPinDigits = false;
+        document.getElementById('pin-show-btn').textContent = 'Show';
+        document.getElementById('pin-err').classList.add('hidden');
+        updatePinDots();
+        openModal('pin-modal');
+      }
+
+      function updatePinDots() {
+        const targetLen = String(state.settings.ownerPin || '1234').length;
+        const container = document.getElementById('pin-dots');
+        if (showPinDigits) {
+          container.textContent = enteredPin || '—';
+          return;
+        }
+        const slots = Math.max(targetLen, enteredPin.length);
+        let html = '';
+        for (let i = 0; i < slots; i++) html += `<div class="pin-dot${i < enteredPin.length ? ' filled' : ''}"></div>`;
+        container.innerHTML = html;
+      }
+
+      function triggerPinError() {
+        const err = document.getElementById('pin-err');
+        const card = document.getElementById('pin-card');
+        err.classList.remove('hidden');
+        card.classList.remove('pin-shake');
+        void card.offsetWidth;
+        card.classList.add('pin-shake');
+        enteredPin = '';
+        updatePinDots();
+      }
+
+      function verifyOwnerPin(isManual) {
+        const target = String(state.settings.ownerPin || '1234');
+        if (enteredPin === target) {
+          ownerUnlocked = true;
+          enteredPin = '';
+          closeModal('pin-modal');
+          updateLockUI();
+          switchTab('owner');
+          toast('Owner Panel Unlocked');
+          return true;
+        }
+        if (isManual || enteredPin.length >= target.length) triggerPinError();
+        return false;
+      }
+
+      function pressPin(d) {
+        const targetLen = String(state.settings.ownerPin || '1234').length;
+        if (enteredPin.length >= Math.max(6, targetLen)) return;
+        document.getElementById('pin-err').classList.add('hidden');
+        enteredPin += String(d);
+        updatePinDots();
+        if (enteredPin === String(state.settings.ownerPin || '1234')) {
+          setTimeout(() => verifyOwnerPin(false), 60);
+        } else if (enteredPin.length >= targetLen) {
+          setTimeout(() => verifyOwnerPin(false), 120);
+        }
+      }
+
+      function bindSecretAndPinEvents() {
+        const trigger = document.getElementById('brandSecretTrigger');
+        if (trigger) {
+          // Single click listener (NO touchend double-count on iOS)
+          trigger.addEventListener('click', () => {
+            if (brandHoldTriggered) { brandHoldTriggered = false; return; }
+            brandTapCount++;
+            clearTimeout(brandTapTimer);
+            brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 4000);
+            if (brandTapCount >= 5) {
+              brandTapCount = 0;
+              clearTimeout(brandTapTimer);
+              if (ownerUnlocked) switchTab('owner');
+              else openPinModal();
+            }
+          });
+
+          // 2.5s Long-Press fallback
+          const startHold = () => {
+            brandHoldTriggered = false;
+            clearTimeout(brandHoldTimer);
+            brandHoldTimer = setTimeout(() => {
+              brandHoldTriggered = true;
+              brandTapCount = 0;
+              clearTimeout(brandTapTimer);
+              if (ownerUnlocked) switchTab('owner');
+              else openPinModal();
+            }, 2500);
+          };
+          const cancelHold = () => { clearTimeout(brandHoldTimer); brandHoldTimer = null; };
+          trigger.addEventListener('pointerdown', startHold);
+          trigger.addEventListener('pointermove', cancelHold);
+          trigger.addEventListener('pointerup', cancelHold);
+          trigger.addEventListener('pointercancel', cancelHold);
+          trigger.addEventListener('pointerleave', cancelHold);
+        }
+
+        document.getElementById('pin-card').addEventListener('click', (e) => e.stopPropagation());
+        document.getElementById('pin-modal').addEventListener('click', () => closeModal('pin-modal'));
+        document.getElementById('pin-close-btn').addEventListener('click', () => closeModal('pin-modal'));
+        document.getElementById('pin-show-btn').addEventListener('click', () => {
+          showPinDigits = !showPinDigits;
+          document.getElementById('pin-show-btn').textContent = showPinDigits ? 'Hide' : 'Show';
+          updatePinDots();
+        });
+        document.getElementById('pin-clear-btn').addEventListener('click', () => {
+          enteredPin = ''; document.getElementById('pin-err').classList.add('hidden'); updatePinDots();
+        });
+        document.getElementById('pin-back-btn').addEventListener('click', () => {
+          enteredPin = enteredPin.slice(0, -1); document.getElementById('pin-err').classList.add('hidden'); updatePinDots();
+        });
+        document.getElementById('pin-unlock-btn').addEventListener('click', () => verifyOwnerPin(true));
+        document.querySelectorAll('[data-pin-digit]').forEach(btn => {
+          btn.addEventListener('click', () => pressPin(btn.dataset.pinDigit));
+        });
+      }
+
+      /* ==================== 13. GLOBAL EVENT DELEGATION ==================== */
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const act = el.dataset.action;
+
+        if (act === 'nav') switchTab(el.dataset.tab);
+        else if (act === 'toggle-lang') { state.settings.lang = state.settings.lang === 'en' ? 'hi' : 'en'; saveState(); applyLanguage(); }
+        else if (act === 'lock-owner') { ownerUnlocked = false; updateLockUI(); switchTab('rates'); toast('Owner Locked'); }
+        else if (act === 'open-modal') openModal(el.dataset.modal);
+        else if (act === 'close-modal') closeModal(el.dataset.modal);
+        else if (act === 'set-veh') setVehicle(el.dataset.veh);
+        else if (act === 'set-cat') { selectedCat = el.dataset.cat; renderServices(); }
+        else if (act === 'clear-cart') { cart = []; renderServices(); renderOffers(); updateEstBar(); toast('Estimate cleared'); }
+        else if (act === 'quick-wa') {
+          openWaModal(state.settings.phone, `Hello ${state.settings.name}! I would like to inquire about detailing services.`);
+        }
+        else if (act === 'toggle-cart') {
+          const id = el.dataset.id;
+          const idx = cart.findIndex(i => i.id === id);
+          if (idx >= 0) cart.splice(idx, 1);
+          else {
+            const s = state.services.find(x => x.id === id);
+            if (s) cart.push({ id: s.id, name: s.name, price: Number(s.prices[selectedVehicle] || 0), isOffer: false });
+          }
+          renderServices(); updateEstBar();
+        }
+        else if (act === 'toggle-offer') {
+          const id = el.dataset.id;
+          const idx = cart.findIndex(i => i.id === id);
+          if (idx >= 0) cart.splice(idx, 1);
+          else {
+            const o = state.offers.find(x => x.id === id);
+            if (o) cart.push({ id: o.id, name: o.name, price: Number(o.prices[selectedVehicle] || 0), isOffer: true });
+          }
+          renderOffers(); updateEstBar();
+        }
+        else if (act === 'book-wa' || act === 'book-save') {
+          const name = document.getElementById('bk-name').value.trim();
+          const phone = document.getElementById('bk-phone').value.trim();
+          if (!name || !phone) { toast('Please enter Name & Mobile Number'); return; }
+          const vehNo = document.getElementById('bk-vehno').value.trim().toUpperCase();
+          const model = document.getElementById('bk-model').value.trim();
+          const date = document.getElementById('bk-date').value || getLocalDateStr();
+          const slot = document.getElementById('bk-slot').value;
+          const notes = document.getElementById('bk-notes').value.trim();
+          const total = cart.reduce((a, b) => a + Number(b.price || 0), 0);
+
+          if (act === 'book-wa') {
+            const itemsTxt = cart.length ? cart.map(i => `• ${i.name} (${formatINR(i.price)})`).join('\n') : '• General Detailing Inquiry';
+            const msg = `*NEW BOOKING — ${state.settings.name}*\nName: ${name}\nPhone: ${phone}\nVehicle: ${selectedVehicle.toUpperCase()} ${model ? '(' + model + ')' : ''} ${vehNo}\nDate: ${date} | Slot: ${slot}\nServices:\n${itemsTxt}${total > 0 ? '\nEst. Total: ' + formatINR(total) : ''}${notes ? '\nNotes: ' + notes : ''}`;
+            openWaModal(state.settings.phone, msg);
+          } else {
+            const billNo = 'DPK-' + state.settings.nextBillNo++;
+            state.jobs.unshift({
+              id: 'j_' + Date.now(), billNo, date, name, phone, vehNo, vehType: selectedVehicle,
+              items: cart.length ? [...cart] : [{ name: model || 'General Service', price: 0 }],
+              discount: 0, total, payMode: 'Pending', paid: false
+            });
+            saveState();
+            toast(`Saved to Counter (${billNo})`);
+          }
+        }
+        else if (act === 'wa-copy-msg') copyTextSafe(currentWaMsg);
+        else if (act === 'wa-copy-link') copyTextSafe(currentWaUrl);
+        else if (act === 'owner-sub') { activeOwnerSub = el.dataset.sub; renderOwnerTab(); }
+        else if (act === 'cb-add-item') {
+          const sid = document.getElementById('cb-svc-select').value;
+          const vt = document.getElementById('cb-vehtype').value;
+          const s = state.services.find(x => x.id === sid);
+          if (s) { counterItems.push({ name: s.name, price: Number(s.prices[vt] || 0) }); renderCounterItems(); }
+        }
+        else if (act === 'cb-rem-item') { counterItems.splice(Number(el.dataset.idx), 1); renderCounterItems(); }
+        else if (act === 'cb-save-bill') {
+          const name = document.getElementById('cb-name').value.trim();
+          const phone = document.getElementById('cb-phone').value.trim();
+          const vehNo = document.getElementById('cb-vehno').value.trim().toUpperCase();
+          if (!name || !phone || !counterItems.length) { toast('Enter Name, Phone & at least 1 service'); return; }
+          const sub = counterItems.reduce((a, b) => a + Number(b.price || 0), 0);
+          const disc = Math.max(0, Number(document.getElementById('cb-disc').value || 0));
+          const total = Math.max(0, sub - disc);
+          const payMode = document.getElementById('cb-pay').value;
+          const billNo = 'DPK-' + state.settings.nextBillNo++;
+          state.jobs.unshift({
+            id: 'j_' + Date.now(), billNo, date: getLocalDateStr(), name, phone, vehNo,
+            vehType: document.getElementById('cb-vehtype').value,
+            items: [...counterItems], discount: disc, total, payMode, paid: payMode !== 'Pending'
+          });
+          counterItems = [];
+          document.getElementById('cb-name').value = '';
+          document.getElementById('cb-phone').value = '';
+          document.getElementById('cb-vehno').value = '';
+          document.getElementById('cb-disc').value = '0';
+          saveState();
+          renderCounterBilling();
+          toast(`Bill ${billNo} generated!`);
+        }
+        else if (act === 'job-filter') {
+          jobFilter = el.dataset.filter;
+          document.querySelectorAll('[data-action="job-filter"]').forEach(b => b.classList.toggle('active', b.dataset.filter === jobFilter));
+          renderCounterBilling();
+        }
+        else if (act === 'job-wa-bill') {
+          const j = state.jobs.find(x => x.id === el.dataset.id);
+          if (!j) return;
+          const s = state.settings;
+          const revTxt = s.reviewLink ? `\n\n⭐ Please share a 5-Star Google Review:\n${s.reviewLink}` : '';
+          const msg = `*${s.name}*\n✅ Your vehicle is READY!\n\n*Cash Memo (Without GST):* ${j.billNo}\nDate: ${j.date}\nCustomer: ${j.name}${j.vehNo ? '\nVehicle: ' + j.vehNo : ''}\nServices:\n${j.items.map(i => `• ${i.name}: ${formatINR(i.price)}`).join('\n')}${j.discount > 0 ? '\nDiscount: -' + formatINR(j.discount) : ''}\n*Total: ${formatINR(j.total)}* (No GST)\nStatus: ${j.paid ? 'PAID (' + j.payMode + ')' : 'Pending'}${revTxt}\n\n📸 Follow us: https://instagram.com/${s.instagram}`;
+          openWaModal(j.phone, msg);
+        }
+        else if (act === 'job-receipt') {
+          const j = state.jobs.find(x => x.id === el.dataset.id);
+          if (j) openReceiptModal(j);
+        }
+        else if (act === 'job-qr') {
+          activeOwnerSub = 'qrpay'; qrMode = 'dynamic';
+          document.getElementById('qr-custom-amt').value = el.dataset.amt || '';
+          renderOwnerTab();
+        }
+        else if (act === 'job-mark-paid') {
+          const j = state.jobs.find(x => x.id === el.dataset.id);
+          if (j) { j.paid = true; j.payMode = 'PhonePe / UPI'; saveState(); renderCounterBilling(); toast('Marked as Paid'); }
+        }
+        else if (act === 'job-del') {
+          state.jobs = state.jobs.filter(x => x.id !== el.dataset.id);
+          saveState(); renderCounterBilling(); toast('Bill deleted');
+        }
+        else if (act === 'print-receipt') window.print();
+        else if (act === 'copy-text-bill') copyTextSafe(currentReceiptText);
+        else if (act === 'qr-mode') { qrMode = el.dataset.mode; renderQrPay(); }
+        else if (act === 'qr-amt') { document.getElementById('qr-custom-amt').value = el.dataset.amt; renderQrPay(); }
+        else if (act === 'pw-add') {
+          const vehNo = document.getElementById('pw-vehno').value.trim().toUpperCase();
+          const name = document.getElementById('pw-name').value.trim();
+          if (!vehNo || !name) { toast('Enter Vehicle No. & Name'); return; }
+          state.passes.unshift({
+            id: 'pw_' + Date.now(), type: document.getElementById('pw-type').value,
+            vehNo, name, phone: document.getElementById('pw-phone').value.trim(),
+            date: getLocalDateStr(), used: 0
+          });
+          document.getElementById('pw-vehno').value = '';
+          document.getElementById('pw-name').value = '';
+          document.getElementById('pw-phone').value = '';
+          saveState(); renderPasses(); toast('Saved!');
+        }
+        else if (act === 'pw-toggle-wash') {
+          const p = state.passes.find(x => x.id === el.dataset.id);
+          const n = Number(el.dataset.n);
+          if (p) { p.used = p.used === n ? n - 1 : n; saveState(); renderPasses(); }
+        }
+        else if (act === 'pw-del') {
+          state.passes = state.passes.filter(x => x.id !== el.dataset.id);
+          saveState(); renderPasses(); toast('Deleted');
+        }
+        else if (act === 'save-settings') {
+          const s = state.settings;
+          s.name = document.getElementById('set-name').value.trim() || s.name;
+          s.phone = document.getElementById('set-phone').value.trim() || s.phone;
+          s.upiId = document.getElementById('set-upi').value.trim() || s.upiId;
+          s.instagram = document.getElementById('set-insta').value.trim().replace(/^@/, '') || s.instagram;
+          s.address = document.getElementById('set-addr').value.trim() || s.address;
+          s.reviewLink = document.getElementById('set-review').value.trim();
+          const newPin = document.getElementById('set-pin').value.trim();
+          if (newPin) {
+            if (/^\d{4,6}$/.test(newPin)) { s.ownerPin = newPin; toast('Settings & new PIN saved!'); }
+            else { toast('PIN must be 4 to 6 digits'); return; }
+          } else {
+            toast('Settings saved!');
+          }
+          document.getElementById('set-review-test').href = s.reviewLink || '#';
+          saveState(); renderBranding();
+        }
+        else if (act === 'add-custom-svc') {
+          const name = document.getElementById('ns-name').value.trim();
+          if (!name) { toast('Enter service name'); return; }
+          state.services.push({
+            id: 'cs_' + Date.now(), cat: document.getElementById('ns-cat').value,
+            name, nameHi: name, desc: 'Custom Studio Service', descHi: 'कस्टम स्टूडियो सर्विस', time: '',
+            prices: {
+              bike: Number(document.getElementById('ns-bike').value || 0),
+              hatch: Number(document.getElementById('ns-hatch').value || 0),
+              sedan: Number(document.getElementById('ns-sedan').value || 0),
+              suv: Number(document.getElementById('ns-suv').value || 0)
+            }, active: true
+          });
+          document.getElementById('ns-name').value = '';
+          saveState(); renderSettingsAndRates(); renderServices(); toast('Service added!');
+        }
+        else if (act === 'toggle-svc-active') {
+          const sv = state.services.find(x => x.id === el.dataset.id);
+          if (sv) { sv.active = sv.active === false ? true : false; saveState(); renderSettingsAndRates(); renderServices(); }
+        }
+        else if (act === 'export-json') {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `dpk-studio-backup-${getLocalDateStr()}.json`;
+          a.click();
+          toast('Backup downloaded!');
+        }
+        else if (act === 'copy-json') copyTextSafe(JSON.stringify(state));
+        else if (act === 'reset-rates') {
+          state.services = JSON.parse(JSON.stringify(DEFAULT_SERVICES));
+          state.offers = JSON.parse(JSON.stringify(DEFAULT_OFFERS));
+          saveState(); renderSettingsAndRates(); renderServices(); renderOffers(); toast('Default rates restored!');
+        }
+        else if (act === 'save-ba-photo') {
+          const title = document.getElementById('ba-title').value.trim();
+          const f1 = document.getElementById('ba-before-file').files[0];
+          const f2 = document.getElementById('ba-after-file').files[0];
+          if (!title || !f1 || !f2) { toast('Enter title & choose both photos'); return; }
+          Promise.all([compressImage(f1, 800, 0.72), compressImage(f2, 800, 0.72)]).then(([b, a]) => {
+            state.gallery.unshift({ id: 'ba_' + Date.now(), title, before: b, after: a });
+            saveState(); renderGallery(); closeModal('ba-modal');
+            document.getElementById('ba-title').value = '';
+            toast('Before/After added!');
+          }).catch(() => toast('Could not process image'));
+        }
+        else if (act === 'del-ba') {
+          state.gallery = state.gallery.filter(g => g.id !== el.dataset.id);
+          saveState(); renderGallery(); toast('Photo removed');
+        }
+      });
+
+      /* ==================== 14. INPUT / CHANGE LISTENERS ==================== */
+      document.addEventListener('input', (e) => {
+        if (e.target.classList.contains('ba-range')) {
+          const val = e.target.value;
+          const stage = e.target.closest('.ba-stage');
+          stage.querySelector('.ba-after-wrap').style.clipPath = `inset(0 0 0 ${val}%)`;
+          stage.querySelector('.ba-divider').style.left = val + '%';
+          stage.querySelector('.ba-handle').style.left = val + '%';
+        }
+        else if (e.target.id === 'cb-disc') renderCounterItems();
+        else if (e.target.id === 'qr-custom-amt') renderQrPay();
+        else if (e.target.id === 'hist-search') renderHistory();
+        else if (e.target.dataset.rateId) {
+          const sv = state.services.find(x => x.id === e.target.dataset.rateId);
+          if (sv) { sv.prices[e.target.dataset.rateVeh] = Math.max(0, Number(e.target.value || 0)); saveState(); renderServices(); }
+        }
+      });
+
+      document.getElementById('cb-vehtype').addEventListener('change', populateCounterServiceSelect);
+
+      document.getElementById('qr-photo-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImage(file, 600, 0.8).then(dataUrl => {
+          state.settings.qrPhoto = dataUrl;
+          saveState(); renderQrPay(); toast('PhonePe QR photo saved!');
+        }).catch(() => toast('Image upload failed'));
+      });
+
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !parsed.settings || !Array.isArray(parsed.services)) throw new Error('Invalid');
+            state = parsed;
+            saveState(); renderBranding(); applyLanguage(); renderOwnerTab(); toast('Backup restored!');
+          } catch (err) { toast('Invalid backup JSON file'); }
+        };
+        r.readAsText(file);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('pin-modal').classList.contains('hidden')) {
+          if (/^\d$/.test(e.key)) pressPin(e.key);
+          else if (e.key === 'Backspace') { enteredPin = enteredPin.slice(0, -1); updatePinDots(); }
+          else if (e.key === 'Enter') verifyOwnerPin(true);
+          else if (e.key === 'Escape') closeModal('pin-modal');
+        }
+      });
+
+      /* ==================== 15. BOOT ==================== */
+      window.addEventListener('DOMContentLoaded', () => {
+        loadState();
+        bindSecretAndPinEvents();
+        renderBranding();
+        updateLockUI();
+        applyLanguage();
+        switchTab('rates');
+      });
+    })();
+  </script>
+</body>
+</html>
